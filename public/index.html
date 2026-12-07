@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maktabkhooneh Downloader</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-bar">░▒▓█</span>
+        <h1>Maktabkhooneh Downloader</h1>
+      </div>
+      <p class="sub">Enter a course URL and your account, and this will fetch every lecture, subtitle and attachment.</p>
+    </header>
+
+    <section class="panel form-panel">
+      <form id="start-form">
+        <label>
+          Course URL
+          <input type="text" id="courseUrl" placeholder="https://maktabkhooneh.org/course/&lt;slug&gt;/" required />
+        </label>
+        <div class="row">
+          <label>
+            Email
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" placeholder="••••••••" required />
+          </label>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="forceLogin" />
+          Force a fresh login (ignore any saved session)
+        </label>
+        <button type="submit" id="start-btn">Start download</button>
+      </form>
+      <p class="hint">Credentials stay in this server's memory for this session only — nothing is written to disk by the GUI itself. Runs locally; don't expose this server on a public network.</p>
+    </section>
+
+    <section id="jobs" class="jobs"></section>
+
+    <template id="job-template">
+      <article class="job">
+        <header class="job-head">
+          <div class="job-title">
+            <h2 class="job-course">—</h2>
+            <p class="job-url"></p>
+          </div>
+          <div class="job-status-wrap">
+            <span class="job-status">starting</span>
+            <button class="retry-job-btn" title="Re-run the download — files already on disk are skipped automatically">Retry</button>
+          </div>
+        </header>
+        <p class="job-output"></p>
+        <div class="job-errors"></div>
+        <div class="job-summary"></div>
+        <div class="chapters"></div>
+        <details class="raw-log">
+          <summary>Raw console output</summary>
+          <pre class="log-pre"></pre>
+        </details>
+      </article>
+    </template>
+
+    <template id="chapter-template">
+      <section class="chapter">
+        <h3 class="chapter-title"></h3>
+        <ul class="units"></ul>
+      </section>
+    </template>
+
+    <template id="unit-template">
+      <li class="unit" data-status="pending">
+        <div class="unit-row">
+          <span class="unit-name"></span>
+          <span class="unit-meta"></span>
+          <span class="unit-status-label"></span>
+        </div>
+        <div class="bar"><div class="bar-fill"></div></div>
+        <p class="unit-note"></p>
+        <ul class="unit-extras"></ul>
+        <p class="unit-saved"></p>
+        <p class="unit-error"></p>
+        <button type="button" class="unit-retry-btn">Retry this session</button>
+      </li>
+    </template>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

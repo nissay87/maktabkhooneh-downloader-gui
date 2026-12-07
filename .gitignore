@@ -1,0 +1,11 @@
+# Your login cookies. Treat like a password: NEVER commit.
+session.json
+*.session.json
+
+# Everything the downloader saves
+download/
+*.part
+
+node_modules/
+.DS_Store
+Thumbs.db

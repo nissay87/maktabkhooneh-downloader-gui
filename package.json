@@ -1,0 +1,32 @@
+{
+  "name": "maktabkhooneh-downloader-gui",
+  "version": "1.0.0",
+  "description": "A local web GUI that shows live per-session download progress for Maktabkhooneh courses.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "maktabkhooneh",
+    "downloader",
+    "gui",
+    "progress",
+    "node",
+    "sse"
+  ],
+  "author": "nissay87 <nissay87@gmail.com>",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://nissay87.github.io/maktabkhooneh-downloader-gui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nissay87/maktabkhooneh-downloader-gui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nissay87/maktabkhooneh-downloader-gui/issues"
+  }
+}

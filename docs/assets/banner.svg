@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-labelledby="t d">
+  <title id="t">Maktabkhooneh Downloader GUI</title>
+  <desc id="d">Three lecture progress bars: one finished, one downloading, one failed with a retry button.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1a3a"/><stop offset="1" stop-color="#16285c"/>
+    </linearGradient>
+    <clipPath id="c1"><rect x="640" y="92" width="520" height="14" rx="7"/></clipPath>
+  </defs>
+  <rect width="1280" height="340" rx="20" fill="url(#bg)"/>
+
+  <text x="64" y="132" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="52" font-weight="800" fill="#ffffff" letter-spacing="-1">Maktabkhooneh</text>
+  <text x="64" y="192" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="52" font-weight="800" fill="#7f9bff" letter-spacing="-1">Downloader GUI</text>
+  <text x="64" y="244" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="21" fill="#b9c4e4">Live progress for every session of a course.</text>
+  <text x="64" y="276" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="21" fill="#b9c4e4">Retry what failed. See where each file was saved.</text>
+
+  <!-- row 1: done -->
+  <text x="640" y="76" font-family="'Segoe UI',system-ui,sans-serif" font-size="18" font-weight="600" fill="#ffffff">01 - Welcome.mp4</text>
+  <rect x="1090" y="58" width="70" height="26" rx="13" fill="#0b9a5d" fill-opacity=".22"/>
+  <text x="1125" y="76" text-anchor="middle" font-family="'Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#4fe0a0">done</text>
+  <rect x="640" y="92" width="520" height="14" rx="7" fill="#243366"/>
+  <rect x="640" y="92" width="520" height="14" rx="7" fill="#0fb36b"/>
+
+  <!-- row 2: downloading -->
+  <text x="640" y="160" font-family="'Segoe UI',system-ui,sans-serif" font-size="18" font-weight="600" fill="#ffffff">02 - Wait statistics.mp4</text>
+  <text x="1060" y="160" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#9fb0dc">62% · 2.4 MB/s</text>
+  <rect x="1075" y="142" width="85" height="26" rx="13" fill="#2b4eff" fill-opacity=".3"/>
+  <text x="1117.5" y="160" text-anchor="middle" font-family="'Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#9fb2ff">live</text>
+  <rect x="640" y="176" width="520" height="14" rx="7" fill="#243366"/>
+  <rect x="640" y="176" width="322" height="14" rx="7" fill="#4d6bff"/>
+
+  <!-- row 3: failed + retry -->
+  <text x="640" y="244" font-family="'Segoe UI',system-ui,sans-serif" font-size="18" font-weight="600" fill="#ffffff">03 - Indexes.mp4</text>
+  <rect x="1090" y="226" width="70" height="26" rx="13" fill="#d73a45" fill-opacity=".25"/>
+  <text x="1125" y="244" text-anchor="middle" font-family="'Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#ff8a93">failed</text>
+  <rect x="640" y="260" width="520" height="14" rx="7" fill="#243366"/>
+  <rect x="640" y="260" width="110" height="14" rx="7" fill="#d73a45"/>
+  <rect x="640" y="288" width="168" height="30" rx="9" fill="none" stroke="#ff8a93" stroke-width="1.5"/>
+  <text x="724" y="308" text-anchor="middle" font-family="'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="700" fill="#ff8a93">Retry this session</text>
+</svg>

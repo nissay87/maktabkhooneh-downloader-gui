@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maktabkhooneh Downloader GUI</title>
+<meta name="description" content="A local web app that downloads a whole Maktabkhooneh course and shows live progress for every session, with retry and the saved file path.">
+<meta property="og:title" content="Maktabkhooneh Downloader GUI">
+<meta property="og:description" content="Every lecture gets its own progress bar. Retry what failed. See where each file was saved.">
+<meta property="og:image" content="https://nissay87.github.io/maktabkhooneh-downloader-gui/assets/banner.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b4eff'/%3E%3Crect x='6' y='9' width='20' height='4' rx='2' fill='%23fff'/%3E%3Crect x='6' y='15' width='13' height='4' rx='2' fill='%23fff' opacity='.8'/%3E%3Crect x='6' y='21' width='7' height='4' rx='2' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://nissay87.github.io/maktabkhooneh-downloader-gui/">
+<link rel="alternate" hreflang="fa" href="https://nissay87.github.io/maktabkhooneh-downloader-gui/fa/">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">░▒▓█</span><span class="logo-text">Maktabkhooneh GUI</span></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="#session">Session file</a></li>
+        <li><a href="#source">Source code</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <a class="lang" href="fa/" hreflang="fa" lang="fa">فارسی</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/nissay87/maktabkhooneh-downloader-gui">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Every lecture gets its own progress bar.</h1>
+      <p class="lead">Paste a Maktabkhooneh course link, sign in, and watch each session download. If one fails, retry it. When one finishes, see exactly where the file was saved.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#start">Get started</a>
+        <a class="btn btn-ghost" href="https://github.com/nissay87/maktabkhooneh-downloader-gui">View on GitHub</a>
+      </div>
+      <div class="cmd"><span><b>$</b> node server.mjs</span><button class="copy" type="button" data-copy="node server.mjs">Copy</button></div>
+      <p class="hero-note">Needs Node.js 18 or newer. No install step, no dependencies. Runs on your own computer.</p>
+    </div>
+
+    <div>
+      <div class="demo" id="demo" aria-label="Interactive demo of the downloader interface">
+        <div class="demo-head">
+          <div>
+            <div class="demo-title">sql-server-tuning-mk6185</div>
+            <div class="demo-sub">https://maktabkhooneh.org/course/…-mk6185/</div>
+          </div>
+          <span class="pill run" id="demo-status">downloading…</span>
+        </div>
+        <div id="demo-list"></div>
+        <div class="demo-foot">
+          <span id="demo-summary"></span>
+          <button type="button" class="linkbtn" id="demo-replay" hidden>Replay demo</button>
+        </div>
+      </div>
+      <p class="demo-caption" id="demo-hint">This is a live imitation of the real page. Watch a session fail, then retry it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="block alt" id="features">
+  <div class="wrap split">
+    <div class="side">
+      <h2>What you get</h2>
+      <p>A thin, honest layer over a downloader that already works. Nothing is hidden: the original console output is one click away.</p>
+    </div>
+    <ul class="flist">
+      <li><h3>Live progress per session</h3><p>Every lecture has its own bar with percentage, <code>downloaded / total</code> and speed, updated as bytes arrive. Chapters group the sessions the way the course does.</p></li>
+      <li><h3>The saved path, shown</h3><p>When a file finishes, the full path appears under it, so you never go hunting through folders.</p></li>
+      <li><h3>Retry on failure</h3><p>A failed session turns red, shows the real error (for example <code>HTTP 403</code>) and offers <b>Retry this session</b>. Behind the scenes the job re-runs and only missing files download.</p></li>
+      <li><h3>Automatic retries as well</h3><p>The downloader tries each file 3 times (pausing 1 s, then 2 s) and abandons a connection that is silent for 45 s. You see <code>Retry 1/3: …</code> on the row while it happens.</p></li>
+      <li><h3>Resumable downloads</h3><p>Interrupted files stay as <code>.part</code> and continue from the last byte using HTTP <code>Range</code>, so a dropped connection costs seconds, not gigabytes.</p></li>
+      <li><h3>Subtitles and attachments</h3><p>Lecture subtitles (<code>.vtt</code>) and attached PDFs or archives are saved next to the video and listed under it with a <code>+</code> marker.</p></li>
+      <li><h3>Smart skipping</h3><p>Files already on disk are skipped in an instant. Lectures your account cannot access are skipped too, with the reason shown ("Locked / no access").</p></li>
+      <li><h3>Login handled for you</h3><p>Email and password go in once. The session cookie is stored in <code>session.json</code> and reused until it expires. <a href="#session">How that works</a>.</p></li>
+      <li><h3>Force a fresh login</h3><p>One checkbox maps to <code>--force-login</code>: ignore the saved cookie and sign in again.</p></li>
+      <li><h3>Survives page reloads</h3><p>Jobs live in the server, not the tab. Refresh or close the page and the cards come back with current progress.</p></li>
+      <li><h3>Raw console panel</h3><p>A collapsible panel shows the unedited terminal output of the downloader for debugging.</p></li>
+      <li><h3>Private by design</h3><p>The server listens on <code>127.0.0.1</code> only. The only network traffic is to maktabkhooneh.org and its video CDN.</p></li>
+      <li><h3>Zero dependencies</h3><p>Plain Node.js core modules and plain HTML, CSS and JavaScript. No <code>npm install</code>, no build step, about 440 lines of server code.</p></li>
+      <li><h3>Tested</h3><p><code>npm test</code> runs the real server against a mock downloader that prints the real output format (warnings, locked lectures, failures, retries, subtitles).</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How it works</h2>
+      <p>The GUI never re-implements the downloader. It runs your original <code>download.mjs</code> as a child process, reads what it prints, and turns those lines into live events for the browser.</p>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 40 1000 210" role="img" aria-label="Browser sends a request to server.mjs, which runs download.mjs, which talks to maktabkhooneh.org and writes files; progress flows back to the browser as server-sent events.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b4eff"/></marker></defs>
+        <g stroke="#dde3ee" stroke-width="1.5">
+          <rect x="2" y="60" width="168" height="90" rx="14" fill="#f2f5fa"/>
+          <rect x="276" y="60" width="170" height="90" rx="14" fill="#e8edff" stroke="#2b4eff"/>
+          <rect x="552" y="60" width="170" height="90" rx="14" fill="#f2f5fa"/>
+          <rect x="828" y="60" width="170" height="90" rx="14" fill="#f2f5fa"/>
+        </g>
+        <g text-anchor="middle">
+          <text x="86" y="100" font-size="19" font-weight="700">Browser</text>
+          <text x="86" y="125" font-size="13" style="fill:#4a5675">index.html + app.js</text>
+          <text x="361" y="100" font-size="19" font-weight="700">server.mjs</text>
+          <text x="361" y="125" font-size="13" style="fill:#4a5675">HTTP · jobs · parser</text>
+          <text x="637" y="100" font-size="19" font-weight="700">download.mjs</text>
+          <text x="637" y="125" font-size="13" style="fill:#4a5675">child process</text>
+          <text x="913" y="100" font-size="19" font-weight="700">maktabkhooneh</text>
+          <text x="913" y="125" font-size="13" style="fill:#4a5675">site + video CDN</text>
+        </g>
+        <g stroke="#2b4eff" stroke-width="2" fill="none" marker-end="url(#ah)">
+          <path d="M170 90 H274"/><path d="M446 90 H550"/><path d="M722 90 H826"/>
+        </g>
+        <g stroke="#2b4eff" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)">
+          <path d="M274 125 H172"/><path d="M550 125 H448"/>
+        </g>
+        <g font-size="12.5" text-anchor="middle">
+          <text x="222" y="80" style="fill:#4a5675">POST /api/jobs</text>
+          <text x="498" y="80" style="fill:#4a5675">spawn</text>
+          <text x="774" y="80" style="fill:#4a5675">HTTPS</text>
+          <text x="222" y="144" style="fill:#4a5675">SSE events</text>
+          <text x="498" y="144" style="fill:#4a5675">stdout</text>
+        </g>
+        <g stroke="#dde3ee" stroke-width="1.5" fill="#fff">
+          <rect x="545" y="192" width="100" height="40" rx="10"/><rect x="655" y="192" width="115" height="40" rx="10"/>
+        </g>
+        <g font-size="13" font-weight="600" text-anchor="middle"><text x="595" y="217">download/</text><text x="712" y="217">session.json</text></g>
+        <g stroke="#2b4eff" stroke-width="2" fill="none" marker-end="url(#ah)"><path d="M595 152 V190"/><path d="M712 152 V190"/></g>
+      </svg>
+    </div>
+
+    <ol class="steps">
+      <li><p><strong>You press Start.</strong> The browser sends <code>{courseUrl, email, password, forceLogin}</code> to <code>POST /api/jobs</code>.</p></li>
+      <li><p><strong>The server starts the downloader.</strong> It creates a job in memory and spawns <code>node download.mjs "&lt;url&gt;" --user &lt;email&gt; --pass &lt;password&gt; [--force-login]</code>.</p></li>
+      <li><p><strong>The downloader does the real work.</strong> It signs in (or reuses <code>session.json</code>), reads the course outline and downloads every lecture, printing lines such as <code>📥 Downloading: 01 - Welcome.mp4</code>.</p></li>
+      <li><p><strong>The server reads the output.</strong> It splits it into lines on both <code>\n</code> and <code>\r</code> (progress bars redraw with <code>\r</code>), strips colour codes and matches each line against a list of known patterns.</p></li>
+      <li><p><strong>Matches become events.</strong> Each one updates the job's chapter and session data and is pushed to the browser through Server-Sent Events.</p></li>
+      <li><p><strong>The page draws it.</strong> <code>app.js</code> creates chapter blocks and session rows, moves the bars, and shows the <em>Saved to</em> path and the retry button.</p></li>
+    </ol>
+    <p class="lead" style="margin-top:24px">Because the real downloader is untouched, everything it can do on the command line still works, and upstream fixes can be dropped in by replacing one file.</p>
+  </div>
+</section>
+
+<!-- ================= QUICK START ================= -->
+<section class="block alt" id="start">
+  <div class="wrap">
+    <div class="head">
+      <h2>Quick start</h2>
+      <p>Four steps, about two minutes.</p>
+    </div>
+
+    <div class="split">
+      <div class="side">
+        <h3>1. Install Node.js 18+</h3>
+        <p>Download the LTS version from <a href="https://nodejs.org">nodejs.org</a>, then check it in a terminal:</p>
+        <pre><code>node -v   <span class="c"># must show v18 or higher</span></code></pre>
+      </div>
+      <div>
+        <h3>2. Get the code</h3>
+        <div class="os" role="tablist" aria-label="Operating system">
+          <button role="tab" aria-selected="true" data-os="git">With Git</button>
+          <button role="tab" aria-selected="false" data-os="zip">Without Git (ZIP)</button>
+        </div>
+        <div>
+          <div class="ospanel" data-os="git">
+<pre><code>git clone https://github.com/nissay87/maktabkhooneh-downloader-gui.git
+cd maktabkhooneh-downloader-gui</code></pre>
+          </div>
+          <div class="ospanel" data-os="zip" hidden>
+            <p style="margin-top:16px">On GitHub press <b>Code → Download ZIP</b> and unzip it. On Windows open the folder, type <code>cmd</code> in the address bar and press Enter. On macOS or Linux open a terminal in that folder.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:34px">3. Start the server</h3>
+<pre><code>node server.mjs</code></pre>
+        <p>You should see:</p>
+<pre><code><span class="g">Maktabkhooneh downloader GUI running at http://localhost:4680</span></code></pre>
+        <p>Keep this window open while downloading. <code>npm start</code> does the same. Press <code>Ctrl+C</code> to stop.</p>
+
+        <h3 style="margin-top:34px">4. Open the page</h3>
+        <p>Go to <a href="http://localhost:4680"><code>http://localhost:4680</code></a> and fill in:</p>
+        <div class="tw"><table>
+          <tr><th>Field</th><th>Example</th></tr>
+          <tr><td>Course URL</td><td><code>https://maktabkhooneh.org/course/…-mk6185/</code></td></tr>
+          <tr><td>Email</td><td><code>you@example.com</code></td></tr>
+          <tr><td>Password</td><td>your Maktabkhooneh password</td></tr>
+        </table></div>
+        <p>Press <b>Start download</b>. A card appears for the course and fills up as the files arrive.</p>
+        <div class="callout info"><p><b>Another port?</b> <code>PORT=5000 node server.mjs</code> (Windows PowerShell: <code>$env:PORT=5000; node server.mjs</code>).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= USING THE GUI ================= -->
+<section class="block" id="gui">
+  <div class="wrap">
+    <div class="head">
+      <h2>Using the page</h2>
+      <p>Each course you start becomes a card: chapters on top, sessions inside, one bar per session.</p>
+    </div>
+    <div class="cols-2">
+      <div class="shot"><img src="assets/app-screenshot.png" alt="Screenshot of the GUI: one finished session with its saved path, one failed session with a retry button, two skipped sessions and one downloading at 37.5 percent" width="980" height="1622"></div>
+      <div>
+        <h3>Session status</h3>
+        <ul class="legend">
+          <li><span class="pill run">downloading…</span><span>Bytes are arriving right now. The bar and speed move live.</span></li>
+          <li><span class="pill done">done</span><span>Saved. The full path is shown under the bar, plus any subtitle or attachment.</span></li>
+          <li><span class="pill skip">skipped</span><span>Already on disk, or locked / no video. The reason is shown.</span></li>
+          <li><span class="pill fail">failed</span><span>All 3 attempts failed. The error is shown with <b>Retry this session</b>.</span></li>
+        </ul>
+        <h3 style="margin-top:30px">Card status</h3>
+        <p style="color:var(--ink-2)"><code>starting…</code> → <code>downloading…</code> → <code>complete</code> when the process ends normally, or <code>stopped</code> when it ends with an error (for example a wrong password, shown in a red banner).</p>
+        <h3 style="margin-top:30px">Buttons</h3>
+        <div class="tw"><table>
+          <tr><td><b>Retry</b> (card header)</td><td>Re-run the whole job.</td></tr>
+          <tr><td><b>Retry this session</b></td><td>The same action, placed beside the failure.</td></tr>
+          <tr><td><b>Force a fresh login</b></td><td>Form checkbox. Ignore the saved cookie and sign in again.</td></tr>
+          <tr><td><b>Raw console output</b></td><td>Expand to see the unedited downloader output.</td></tr>
+        </table></div>
+
+        <h3 style="margin-top:30px">What "Retry" really does</h3>
+        <p style="color:var(--ink-2)">The downloader handles one whole course per run and cannot fetch a single lecture alone, so retry re-runs the job. That is cheap: finished files are skipped, half-finished ones resume from <code>.part</code> via <code>Range</code>, and only the failed ones are fetched again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SESSION FILE ================= -->
+<section class="block alt" id="session">
+  <div class="wrap">
+    <div class="head">
+      <h2>The session file</h2>
+      <p>Signing in on every run would be slow and could trigger rate limits. <code>session.json</code> remembers your login so the next run starts immediately.</p>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3>What it contains</h3>
+        <p style="color:var(--ink-2)">After a successful login Maktabkhooneh gives your client two cookies, <code>csrftoken</code> and <code>sessionid</code>. The downloader saves them, per account, next to <code>server.mjs</code>.</p>
+<pre><code>{
+  <span class="k">"users"</span>: {
+    <span class="k">"you@example.com"</span>: {
+      <span class="k">"cookie"</span>: "csrftoken=AbC123…; sessionid=9f8e7d…",
+      <span class="k">"updated"</span>: "2026-12-06T06:12:44.101Z"
+    }
+  },
+  <span class="k">"lastUsed"</span>: "you@example.com"
+}</code></pre>
+        <div class="tw"><table>
+          <tr><th>Key</th><th>Meaning</th></tr>
+          <tr><td><code>users</code></td><td>One entry per account; the key is the lower-cased email. Several accounts can share one file.</td></tr>
+          <tr><td><code>cookie</code></td><td>The ready-to-send <code>Cookie</code> header value.</td></tr>
+          <tr><td><code>updated</code></td><td>When it was saved.</td></tr>
+          <tr><td><code>lastUsed</code></td><td>The account used when you run without <code>--user</code>.</td></tr>
+        </table></div>
+        <div class="callout bad"><p><b>Treat <code>session.json</code> like a password.</b> Anyone holding it can act as you until the session expires. It is listed in <code>.gitignore</code>; never upload it or paste it into an issue.</p></div>
+      </div>
+
+      <div>
+        <h3>What happens on every start</h3>
+        <ol class="steps" style="margin-top:12px">
+          <li><p><strong>Force login ticked?</strong> Skip straight to logging in (step 4).</p></li>
+          <li><p><strong>Is your email in <code>session.json</code>?</strong> If not, go to step 4.</p></li>
+          <li><p><strong>Is the stored cookie still valid?</strong> The downloader asks the site (<code>GET /api/v1/general/core-data/?profile=1</code>). Valid: use it, no login, start downloading.</p></li>
+          <li><p><strong>Log in</strong> with email and password, save the new cookie to <code>session.json</code>, verify it once more, then download.</p></li>
+        </ol>
+
+        <h3 style="margin-top:30px">The login itself</h3>
+        <div class="tw"><table>
+          <tr><th>#</th><th>Request</th><th>Purpose</th></tr>
+          <tr><td>1</td><td><code>GET /accounts/login/</code></td><td>Receive a fresh <code>csrftoken</code>.</td></tr>
+          <tr><td>2</td><td><code>POST /api/v1/auth/check-active-user</code></td><td>Site must answer <code>get-pass</code> ("this account uses a password").</td></tr>
+          <tr><td>3</td><td><code>POST /api/v1/auth/login-authentication</code></td><td>Send email + password; the reply sets <code>sessionid</code>.</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">The two commands, and which one the GUI runs</h3>
+<pre><code><span class="c"># checkbox OFF: reuse session.json if still valid, otherwise log in</span>
+node download.mjs "COURSE_URL" --user you@example.com --pass "password"
+
+<span class="c"># checkbox ON: ignore session.json, log in again, overwrite it</span>
+node download.mjs "COURSE_URL" --user you@example.com --pass "password" --force-login</code></pre>
+    <p><b>Tick "Force a fresh login"</b> when a run fails immediately with 401/403 or "Not logged in", or after you changed your password.</p>
+
+    <h3 style="margin-top:30px">Other ways to provide a session</h3>
+    <div class="tw"><table>
+      <tr><th>Method</th><th>How</th></tr>
+      <tr><td>A different file</td><td><code>--session-file other.json</code> (command line)</td></tr>
+      <tr><td>Paste a cookie yourself</td><td>environment variable <code>MK_COOKIE="csrftoken=…; sessionid=…"</code></td></tr>
+      <tr><td>Cookie stored in a file</td><td>environment variable <code>MK_COOKIE_FILE=/path/to/cookie.txt</code></td></tr>
+    </table></div>
+    <div class="callout"><p>If <code>MK_COOKIE</code> or <code>MK_COOKIE_FILE</code> is set and valid it overrides <code>session.json</code>. Accounts that sign in with Google, an SMS code or a CAPTCHA cannot use the email + password login; copy the two cookies from your browser into <code>MK_COOKIE</code> instead.</p></div>
+  </div>
+</section>
+
+<!-- ================= FILES ================= -->
+<section class="block" id="files">
+  <div class="wrap split">
+    <div class="side">
+      <h2>Where files are saved</h2>
+      <p>Everything lands in a <code>download/</code> folder inside the project folder. Each finished session shows its full path in the page.</p>
+    </div>
+    <div>
+<pre class="tree"><code>maktabkhooneh-downloader-gui/
+└── download/
+    └── &lt;course name&gt;/
+        ├── 01 - &lt;chapter title&gt;/
+        │   ├── 01 - &lt;lecture&gt;.mp4          <span class="c"># the video</span>
+        │   ├── 01 - &lt;lecture&gt;.vtt          <span class="c"># subtitles, if any</span>
+        │   ├── 01 - &lt;lecture&gt; - slides.pdf <span class="c"># attachments, if any</span>
+        │   └── 02 - &lt;lecture&gt;.mp4.part     <span class="c"># unfinished; resumes next run</span>
+        └── 02 - &lt;chapter title&gt;/
+            └── …</code></pre>
+      <ul style="color:var(--ink-2);padding-left:20px">
+        <li>Numbers keep the original course order.</li>
+        <li>Characters Windows forbids in names (<code>/ : * ? " &lt; &gt; |</code>) become spaces.</li>
+        <li><code>.part</code> files are kept on purpose after a failure, so the next try resumes instead of restarting.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLI ================= -->
+<section class="block alt" id="cli">
+  <div class="wrap">
+    <div class="head">
+      <h2>Command line, without the page</h2>
+      <p><code>download.mjs</code> works on its own. The GUI is just a window onto it.</p>
+    </div>
+<pre><code>node download.mjs "&lt;course_url&gt;" [options]</code></pre>
+    <div class="tw"><table>
+      <tr><th>Option</th><th>What it does</th></tr>
+      <tr><td><code>--user</code>, <code>--email</code> &lt;EMAIL&gt;</td><td>Account email. Enables login and selects the entry in <code>session.json</code>.</td></tr>
+      <tr><td><code>--pass</code>, <code>--password</code> &lt;PASS&gt;</td><td>Account password. Quote it: <code>--pass "pa$$word!"</code>.</td></tr>
+      <tr><td><code>--force-login</code></td><td>Ignore the stored session and log in again.</td></tr>
+      <tr><td><code>--session-file</code> &lt;FILE&gt;</td><td>Use another session file (default <code>session.json</code>).</td></tr>
+      <tr><td><code>--sample-bytes</code> &lt;N&gt;</td><td>Download only the first N bytes of each video (saved as <code>.sample.mp4</code>), for testing.</td></tr>
+      <tr><td><code>--verbose</code>, <code>-v</code></td><td>Print the HTTP flow and debug lines.</td></tr>
+      <tr><td><code>--help</code>, <code>-h</code></td><td>Show help.</td></tr>
+    </table></div>
+    <p>Accepted URL shapes:</p>
+<pre><code>https://maktabkhooneh.org/course/&lt;slug&gt;/
+https://maktabkhooneh.org/lms/course/&lt;slug&gt;/unit/&lt;unit_id&gt;/</code></pre>
+    <p>The numeric course id is read from the <code>-mk&lt;number&gt;</code> ending of the slug (for example <code>…-mk6185</code>).</p>
+  </div>
+</section>
+
+<!-- ================= SOURCE ================= -->
+<section class="block" id="source">
+  <div class="wrap">
+    <div class="head">
+      <h2>Source code tour</h2>
+      <p>Small enough to read in an evening. Here is every file and what it does.</p>
+    </div>
+
+<pre class="tree"><code>maktabkhooneh-downloader-gui/
+├── server.mjs            <span class="c"># GUI backend: HTTP server, job manager, log parser</span>
+├── download.mjs          <span class="c"># the downloader, run as a child process</span>
+├── public/
+│   ├── index.html        <span class="c"># page + &lt;template&gt;s for jobs, chapters, sessions</span>
+│   ├── app.js            <span class="c"># form, SSE, rendering, retry</span>
+│   └── style.css         <span class="c"># the look</span>
+├── test/
+│   ├── mock-download.mjs <span class="c"># fake downloader printing the real output format</span>
+│   └── smoke.mjs         <span class="c"># end-to-end test of parser and API</span>
+├── docs/                 <span class="c"># this website, English + Persian (GitHub Pages)</span>
+├── package.json          <span class="c"># scripts: start, test</span>
+├── .gitignore            <span class="c"># keeps session.json and download/ out of Git</span>
+├── LICENSE               <span class="c"># MIT (everything except download.mjs)</span>
+└── LICENSE-GPL-3.0       <span class="c"># GPL-3.0 (download.mjs)</span></code></pre>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:44px">server.mjs</h3>
+    <p style="color:var(--ink-2)">Pure Node core modules: <code>http</code>, <code>child_process</code>, <code>fs</code>, <code>path</code>, <code>crypto</code>, <code>url</code>.</p>
+    <div class="tw"><table>
+      <tr><th>Piece</th><th>Purpose</th></tr>
+      <tr><td><code>jobs</code> (a Map)</td><td>All jobs keyed by random UUID. Memory only.</td></tr>
+      <tr><td><code>newJob()</code></td><td>Creates a job object. Keeps the password in memory so Retry does not ask again.</td></tr>
+      <tr><td><code>runJob()</code></td><td>Spawns <code>node download.mjs URL --user … --pass … [--force-login]</code>, reads stdout and stderr, splits on <code>\r</code> or <code>\n</code>, calls <code>handleLine</code>, and sets status <code>done</code> (exit 0) or <code>failed</code> on exit.</td></tr>
+      <tr><td><code>handleLine()</code></td><td>Strips ANSI colours, stores the raw line, matches known patterns and updates the job.</td></tr>
+      <tr><td><code>findOrCreateChapter()</code>, <code>addUnit()</code></td><td>Build the chapter → session tree.</td></tr>
+      <tr><td><code>finishUnit()</code></td><td>Marks a session done / skipped / failed and computes its saved path; falls back to the current chapter when no download line preceded the result.</td></tr>
+      <tr><td><code>addSkippedDirect()</code></td><td>For lectures skipped before any download starts (locked, no video).</td></tr>
+      <tr><td><code>computeSavedPath()</code></td><td>Rebuilds the path exactly as the downloader does: <code>&lt;output&gt;/&lt;NN - chapter&gt;/&lt;file&gt;</code>.</td></tr>
+      <tr><td><code>broadcast()</code></td><td>Writes one Server-Sent Event to every connected browser.</td></tr>
+      <tr><td><code>snapshot()</code></td><td>JSON copy of a job (never includes the password).</td></tr>
+      <tr><td>router</td><td>Three explicit static paths (no path traversal possible) plus the JSON and SSE API.</td></tr>
+    </table></div>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px" id="parser">The log parser</h3>
+    <p style="color:var(--ink-2)">The downloader prints for humans, so the server recognises its lines. <code>⚠️ </code> is an optional prefix the downloader adds to warnings.</p>
+    <div class="tw"><table>
+      <tr><th>Line printed by download.mjs</th><th>Becomes</th></tr>
+      <tr><td><code>🔐 Auth check: Authenticated</code></td><td>event <code>auth</code></td></tr>
+      <tr><td><code>📚 Course slug: &lt;name&gt;</code></td><td><code>courseTitle</code></td></tr>
+      <tr><td><code>📁 Output folder: &lt;path&gt;</code></td><td><code>outputFolder</code>, base of every <em>Saved to</em> path</td></tr>
+      <tr><td><code>📖 Chapter 2/9: &lt;title&gt;</code></td><td>new chapter; resets the current session</td></tr>
+      <tr><td><code>📥 Downloading: &lt;file&gt;</code></td><td>new session, <code>downloading</code>; progress lines now belong to it</td></tr>
+      <tr><td><code>⬇️ [████░░] 37.5%  45.2 MB / 120.5 MB  2.4 MB/s</code></td><td><code>percent</code>, <code>sizeStr</code>, <code>speedStr</code></td></tr>
+      <tr><td><code>⚠️ Retry 1/3 for &lt;file&gt; after error: &lt;msg&gt;</code></td><td><code>retryNote</code></td></tr>
+      <tr><td><code>✅ DOWNLOADED: &lt;file&gt;</code></td><td><code>done</code> + <code>savedPath</code></td></tr>
+      <tr><td><code>🟡 SKIP exists: &lt;file&gt;</code></td><td><code>skipped</code> (already downloaded)</td></tr>
+      <tr><td><code>❌ FAIL &lt;file&gt;: &lt;message&gt;</code></td><td><code>failed</code> + <code>error</code></td></tr>
+      <tr><td><code>⚠️ 🔒 Locked/No access: &lt;file&gt;</code></td><td><code>skipped</code>, "Locked / no access"</td></tr>
+      <tr><td><code>⚠️ ⚠️ Could not fetch video for: &lt;file&gt; — &lt;msg&gt;</code></td><td><code>skipped</code>, reason = message</td></tr>
+      <tr><td><code>⚠️ No video source found for: &lt;file&gt;</code></td><td><code>skipped</code>, "No video source found"</td></tr>
+      <tr><td><code>📝 Subtitle: …</code>, <code>📎 Attachment: …</code></td><td>pauses progress tracking so small files do not overwrite the video's bar</td></tr>
+      <tr><td><code>✅ SUBTITLE: &lt;file&gt;</code>, <code>✅ ATTACHMENT: &lt;file&gt;</code></td><td>added to the video's <code>extras</code></td></tr>
+      <tr><td><code>⚠️ Inline login failed: …</code>, any other <code>❌ …</code></td><td>red error banner</td></tr>
+      <tr><td><code>📊 Total…</code>, <code>✅ Downloaded: n</code>, <code>🟡 Skipped: n</code>, <code>❌ Failed: n</code></td><td>job <code>summary</code></td></tr>
+    </table></div>
+    <p style="color:var(--ink-2)">Unknown lines are never lost: every line still appears in the raw console panel.</p>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">Job data model</h3>
+<pre><code>{
+  <span class="k">"id"</span>: "6f1c…",
+  <span class="k">"courseUrl"</span>: "https://maktabkhooneh.org/course/…-mk6185/",
+  <span class="k">"email"</span>: "you@example.com",         <span class="c">// the password is never sent back</span>
+  <span class="k">"status"</span>: "running",                 <span class="c">// starting | running | done | failed</span>
+  <span class="k">"courseTitle"</span>: "sql-server-performance-tuning-mk6185",
+  <span class="k">"outputFolder"</span>: "/…/download/sql-server-performance-tuning-mk6185",
+  <span class="k">"chapters"</span>: [{
+    <span class="k">"index"</span>: 1, <span class="k">"order"</span>: "01", <span class="k">"title"</span>: "Introduction",
+    <span class="k">"units"</span>: [{
+      <span class="k">"fileName"</span>: "01 - Welcome.mp4",
+      <span class="k">"status"</span>: "done",                 <span class="c">// downloading | done | skipped | failed</span>
+      <span class="k">"percent"</span>: 100,
+      <span class="k">"sizeStr"</span>: "48.2 MB / 48.2 MB",
+      <span class="k">"speedStr"</span>: "2.4 MB/s",
+      <span class="k">"retryNote"</span>: null,
+      <span class="k">"extras"</span>: [{ "kind": "subtitle", "name": "01 - Welcome.vtt" }],
+      <span class="k">"error"</span>: null,
+      <span class="k">"savedPath"</span>: "/…/01 - Introduction/01 - Welcome.mp4"
+    }]
+  }],
+  <span class="k">"errors"</span>: [],
+  <span class="k">"summary"</span>: { "total": 12, "downloaded": 10, "skipped": 1, "failed": 1 }
+}</code></pre>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">public/ (the browser side, no framework)</h3>
+    <div class="tw"><table>
+      <tr><th>File</th><th>Role</th></tr>
+      <tr><td><code>index.html</code></td><td>The form and four <code>&lt;template&gt;</code> blocks. Rows are cloned from templates, never assembled from strings, so course titles cannot inject HTML.</td></tr>
+      <tr><td><code>app.js</code></td><td>Submit → <code>POST /api/jobs</code> → <code>createJobCard</code> → <code>connectStream</code> (an <code>EventSource</code>). One listener per event type updates the DOM through <code>renderUnit</code>. <code>retryJob</code> calls the retry endpoint. <code>restoreJobs</code> re-attaches to live jobs after a reload.</td></tr>
+      <tr><td><code>style.css</code></td><td>CSS variables for the palette and status colours, responsive layout, focus rings, reduced-motion support. System fonts only, so it works offline.</td></tr>
+    </table></div>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">download.mjs (about 1,200 lines)</h3>
+    <div class="tw"><table>
+      <tr><th>Function</th><th>What it does</th></tr>
+      <tr><td><code>parseCLI</code></td><td>Reads the flags listed <a href="#cli">above</a>.</td></tr>
+      <tr><td><code>prepareSession</code></td><td>The decision flow in <a href="#session">the session section</a>.</td></tr>
+      <tr><td><code>loginWithCredentialsInline</code></td><td>The 3-request login with its own small cookie jar (<code>SimpleCookieStore</code>) on <code>https.request</code>.</td></tr>
+      <tr><td><code>readSessionFile</code>, <code>writeSessionFileMulti</code></td><td>Read and write <code>session.json</code> (also understands an old single-cookie format).</td></tr>
+      <tr><td><code>fetchChapters</code></td><td>Tries <code>/api/v1/lms/courses/&lt;id&gt;/outline/</code>, falls back to <code>/api/v1/courses/&lt;slug&gt;/chapters/</code>.</td></tr>
+      <tr><td><code>fetchUnitVideoUrl</code>, <code>pickBestVideoUrl</code></td><td>New API: list the qualities and pick the highest-resolution MP4.</td></tr>
+      <tr><td><code>fetchUnitDetails</code></td><td>New API: subtitle (<code>caption_file</code>) and attachments (<code>resources</code>).</td></tr>
+      <tr><td><code>extractVideoSources</code> and friends</td><td>Old API: scrape lecture HTML for <code>&lt;source&gt;</code>, <code>&lt;track&gt;</code> and attachment links.</td></tr>
+      <tr><td><code>downloadToFile</code></td><td>The engine: resume via <code>.part</code> + <code>Range</code>, 3 attempts with back-off, 45 s inactivity timeout, size check, rename on success, progress rendering.</td></tr>
+      <tr><td><code>mediaHeaders</code></td><td>Headers like a real <code>&lt;video&gt;</code> request, which avoids CDN 403 blocks.</td></tr>
+      <tr><td><code>main</code></td><td>Session → outline → for each chapter and video lecture: video, subtitle, attachments → totals.</td></tr>
+    </table></div>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">HTTP API</h3>
+    <div class="tw"><table>
+      <tr><th>Method and path</th><th>Body</th><th>Returns</th></tr>
+      <tr><td><code>POST /api/jobs</code></td><td><code>{ courseUrl, email, password, forceLogin? }</code></td><td><code>{ id }</code>, starts the job</td></tr>
+      <tr><td><code>GET /api/jobs</code></td><td>none</td><td>list of jobs</td></tr>
+      <tr><td><code>GET /api/jobs/:id</code></td><td>none</td><td>full snapshot</td></tr>
+      <tr><td><code>GET /api/jobs/:id/stream</code></td><td>none</td><td>Server-Sent Events stream</td></tr>
+      <tr><td><code>POST /api/jobs/:id/retry</code></td><td><code>{ forceLogin? }</code> optional</td><td><code>{ ok: true }</code>, or <code>409</code> while running</td></tr>
+    </table></div>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">Events on the stream</h3>
+    <div class="tw"><table>
+      <tr><th>Event</th><th>Payload</th><th>Used for</th></tr>
+      <tr><td><code>init</code></td><td>whole snapshot</td><td>first paint or reconnect</td></tr>
+      <tr><td><code>status</code></td><td><code>{ status, code? }</code></td><td>card status pill</td></tr>
+      <tr><td><code>meta</code></td><td><code>{ courseTitle?, outputFolder? }</code></td><td>card title, output path</td></tr>
+      <tr><td><code>auth</code></td><td><code>{ text }</code></td><td>login result</td></tr>
+      <tr><td><code>chapter</code></td><td><code>{ index, title, order }</code></td><td>create a chapter block</td></tr>
+      <tr><td><code>unit</code></td><td><code>{ chapterIndex, unit }</code></td><td>create or update a session row</td></tr>
+      <tr><td><code>progress</code></td><td><code>{ chapterIndex, fileName, percent, sizeStr, speedStr }</code></td><td>move the bar</td></tr>
+      <tr><td><code>summary</code></td><td><code>{ total, downloaded, skipped, failed }</code></td><td>totals line</td></tr>
+      <tr><td><code>error</code></td><td><code>{ message }</code></td><td>red banner</td></tr>
+      <tr><td><code>log</code></td><td><code>{ line }</code></td><td>raw console panel</td></tr>
+    </table></div>
+<pre><code>curl -s -X POST localhost:4680/api/jobs \
+  -H 'Content-Type: application/json' \
+  -d '{"courseUrl":"https://maktabkhooneh.org/course/…-mk6185/","email":"you@example.com","password":"…"}'
+<span class="c"># → {"id":"6f1c…"}</span>
+curl -N localhost:4680/api/jobs/6f1c…/stream</code></pre>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">Configuration</h3>
+    <div class="tw"><table>
+      <tr><th>Variable</th><th>Default</th><th>Meaning</th></tr>
+      <tr><td><code>PORT</code></td><td><code>4680</code></td><td>Port of the GUI.</td></tr>
+      <tr><td><code>HOST</code></td><td><code>127.0.0.1</code></td><td>Interface to listen on. Leave it.</td></tr>
+      <tr><td><code>MK_COOKIE</code></td><td>none</td><td>Cookie string that overrides <code>session.json</code>.</td></tr>
+      <tr><td><code>MK_COOKIE_FILE</code></td><td>none</td><td>File holding that cookie string.</td></tr>
+      <tr><td><code>MK_SAMPLE_BYTES</code></td><td><code>0</code></td><td>Download only the first N bytes of each video. Inherited by GUI jobs.</td></tr>
+      <tr><td><code>MK_DOWNLOAD_SCRIPT</code></td><td><code>./download.mjs</code></td><td>Swap the downloader (tests plug in a mock).</td></tr>
+    </table></div>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">Tests</h3>
+<pre><code>npm test    <span class="c"># or: node test/smoke.mjs</span></code></pre>
+    <p style="color:var(--ink-2)">Starts the real <code>server.mjs</code> on a spare port with a mock downloader, creates a job through the API and checks that every session ended in the right state, that a subtitle download does not overwrite the video's bar, and that the summary matches. No network or account needed.</p>
+  </div>
+</section>
+
+<!-- ================= SECURITY ================= -->
+<section class="block alt" id="security">
+  <div class="wrap split">
+    <div class="side">
+      <h2>Security notes</h2>
+      <p>The page asks for your password, so it is built to stay on your computer.</p>
+    </div>
+    <ul class="flist">
+      <li><h3>Loopback only</h3><p>The server listens on <code>127.0.0.1</code>. Other devices on your network cannot open it. Do not set <code>HOST=0.0.0.0</code> without your own authentication and HTTPS.</p></li>
+      <li><h3>Your password</h3><p>Travels browser → local server over plain HTTP (fine on loopback), is held in memory while the job exists so Retry works, and is passed to the downloader as a command-line argument. On a shared computer other users could see it in the process list while a job runs. It is never written to disk by the GUI.</p></li>
+      <li><h3>session.json</h3><p>Holds a valid login cookie. It is git-ignored; keep it private.</p></li>
+      <li><h3>No third parties</h3><p>The only traffic is to maktabkhooneh.org and its video CDN. Stopping the server forgets all jobs and passwords.</p></li>
+      <li><h3>Your own access only</h3><p>This automates what your account may already do in a browser. Locked lectures are skipped, never bypassed. Only download content you have the right to access.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Troubleshooting and FAQ</h2></div>
+    <div style="max-width:820px">
+      <details><summary>"Not logged in" or a wrong-password error</summary><div><p>Check the email and password, tick <b>Force a fresh login</b> and start again. Accounts using Google sign-in, SMS codes or a CAPTCHA cannot log in with email + password; use <code>MK_COOKIE</code> instead (copy <code>csrftoken</code> and <code>sessionid</code> from your browser's developer tools).</p></div></details>
+      <details><summary>A session shows HTTP 403</summary><div><p>Video links are signed and expire, and the CDN can reject requests it takes for bots. Press <b>Retry this session</b>: a new run asks for fresh links. If it persists, tick <i>Force login</i>.</p></div></details>
+      <details><summary>A session is "skipped: Locked / no access"</summary><div><p>Your account has no access to that lecture (not purchased, or not free). It is not a bug, and the tool will not bypass it.</p></div></details>
+      <details><summary>The bar shows --% and no total</summary><div><p>The server did not announce the file size, so the percentage is unknown. Downloaded bytes and speed still update.</p></div></details>
+      <details><summary>I closed the browser tab. Did it stop?</summary><div><p>No, the job runs in the server. Open <code>http://localhost:4680</code> again and the card reappears. If you closed the terminal running <code>node server.mjs</code> it did stop: start it again and press Start. Finished files are skipped and partial ones resume.</p></div></details>
+      <details><summary>"Port 4680 is in use"</summary><div><p>Another program uses it. Pick another: <code>PORT=4690 node server.mjs</code>.</p></div></details>
+      <details><summary>Where is my file?</summary><div><p>Under each finished session the <i>Saved to:</i> line shows the full path. Everything lives in the project's <code>download/</code> folder.</p></div></details>
+      <details><summary>What is the license?</summary><div><p>The GUI (<code>server.mjs</code>, <code>public/</code>, <code>test/</code>, <code>docs/</code>, README) is under the <b>MIT License</b>. <code>download.mjs</code> is third-party code under <b>GPL-3.0</b> and cannot be relicensed; the GUI runs it as a separate program (a child process).</p></div></details>
+      <details><summary>Can I download several courses at once?</summary><div><p>Yes, start more jobs; each gets its own card. They share <code>session.json</code> and run in parallel. For big courses it is kinder to the site, and your bandwidth, to run them one at a time.</p></div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Maktabkhooneh Downloader GUI</h3>
+      <p>Made for people who like to see their downloads finish.</p>
+    </div>
+    <ul>
+      <li><a href="https://github.com/nissay87/maktabkhooneh-downloader-gui">Source on GitHub</a></li>
+      <li><a href="https://github.com/nissay87/maktabkhooneh-downloader-gui/issues">Report an issue</a></li>
+      <li><a href="mailto:nissay87@gmail.com">nissay87@gmail.com</a></li>
+    </ul>
+    <small>GUI released under the MIT License; <code>download.mjs</code> remains GPL-3.0. Only download content you have legitimate access to.</small>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

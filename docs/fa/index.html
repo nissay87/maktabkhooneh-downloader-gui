@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رابط کاربری دانلودر مکتب‌خونه</title>
+<meta name="description" content="یک برنامهٔ وب محلی که کل دورهٔ مکتب‌خونه را دانلود می‌کند و پیشرفت زندهٔ هر جلسه را همراه با تلاش دوباره و مسیر ذخیرهٔ فایل نشان می‌دهد.">
+<meta property="og:title" content="رابط کاربری دانلودر مکتب‌خونه">
+<meta property="og:description" content="هر جلسه نوار پیشرفت خودش را دارد. جلسهٔ ناموفق را دوباره امتحان کنید و مسیر ذخیرهٔ هر فایل را ببینید.">
+<meta property="og:image" content="https://nissay87.github.io/maktabkhooneh-downloader-gui/assets/banner.svg">
+<link rel="alternate" hreflang="en" href="https://nissay87.github.io/maktabkhooneh-downloader-gui/">
+<link rel="alternate" hreflang="fa" href="https://nissay87.github.io/maktabkhooneh-downloader-gui/fa/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b4eff'/%3E%3Crect x='6' y='9' width='20' height='4' rx='2' fill='%23fff'/%3E%3Crect x='6' y='15' width='13' height='4' rx='2' fill='%23fff' opacity='.8'/%3E%3Crect x='6' y='21' width='7' height='4' rx='2' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوا</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">░▒▓█</span><span class="logo-text">Maktabkhooneh GUI</span></a>
+    <nav aria-label="بخش‌ها">
+      <ul>
+        <li><a href="#features">امکانات</a></li>
+        <li><a href="#how">نحوهٔ کار</a></li>
+        <li><a href="#start">شروع سریع</a></li>
+        <li><a href="#session">فایل نشست</a></li>
+        <li><a href="#source">کد منبع</a></li>
+        <li><a href="#faq">پرسش‌های متداول</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <a class="lang" href="../" hreflang="en" lang="en">English</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/nissay87/maktabkhooneh-downloader-gui">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>هر جلسه، نوار پیشرفت خودش را دارد.</h1>
+      <p class="lead">لینک دورهٔ مکتب‌خونه را وارد کنید، وارد حساب خود شوید و دانلود هر جلسه را زنده ببینید. اگر جلسه‌ای ناموفق بود، دوباره تلاش کنید. هر فایل که تمام شد، دقیقاً می‌بینید کجا ذخیره شده است.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#start">شروع کنید</a>
+        <a class="btn btn-ghost" href="https://github.com/nissay87/maktabkhooneh-downloader-gui">مشاهده در GitHub</a>
+      </div>
+      <div class="cmd"><span><b>$</b> node server.mjs</span><button class="copy" type="button" data-copy="node server.mjs">کپی</button></div>
+      <p class="hero-note">به Node.js نسخهٔ ۱۸ یا بالاتر نیاز دارد. بدون نصب بسته، بدون وابستگی. روی کامپیوتر خودتان اجرا می‌شود.</p>
+    </div>
+
+    <div>
+      <div class="demo" id="demo" aria-label="نمایش تعاملی رابط دانلودر">
+        <div class="demo-head">
+          <div>
+            <div class="demo-title">sql-server-tuning-mk6185</div>
+            <div class="demo-sub">https://maktabkhooneh.org/course/…-mk6185/</div>
+          </div>
+          <span class="pill run" id="demo-status">در حال دانلود…</span>
+        </div>
+        <div id="demo-list"></div>
+        <div class="demo-foot">
+          <span id="demo-summary"></span>
+          <button type="button" class="linkbtn" id="demo-replay" hidden>پخش دوباره</button>
+        </div>
+      </div>
+      <p class="demo-caption" id="demo-hint">این یک شبیه‌سازی زنده از صفحهٔ واقعی است. ببینید یک جلسه ناموفق می‌شود، سپس دوباره تلاش کنید.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="block alt" id="features">
+  <div class="wrap split">
+    <div class="side">
+      <h2>چه چیزی می‌گیرید</h2>
+      <p>یک لایهٔ ساده و صادق روی دانلودری که از قبل کار می‌کند. هیچ چیز پنهان نیست: خروجی اصلی کنسول فقط یک کلیک فاصله دارد.</p>
+    </div>
+    <ul class="flist">
+      <li><h3>پیشرفت زنده برای هر جلسه</h3><p>هر جلسه نوار خودش را دارد؛ با درصد، <code>حجم دانلودشده / کل</code> و سرعت که هم‌زمان با رسیدن داده به‌روز می‌شود. فصل‌ها جلسه‌ها را همان‌طور که در دوره هست دسته‌بندی می‌کنند.</p></li>
+      <li><h3>نمایش مسیر ذخیره</h3><p>وقتی فایلی تمام می‌شود، مسیر کامل آن زیرش نمایش داده می‌شود؛ دیگر لازم نیست دنبال فایل بگردید.</p></li>
+      <li><h3>تلاش دوباره هنگام خطا</h3><p>جلسهٔ ناموفق قرمز می‌شود، خطای واقعی (مثلاً <code>HTTP 403</code>) را نشان می‌دهد و دکمهٔ <b>تلاش دوباره برای این جلسه</b> دارد. پشت صحنه کار دوباره اجرا می‌شود و فقط فایل‌های ناقص دانلود می‌شوند.</p></li>
+      <li><h3>تلاش خودکار هم دارد</h3><p>دانلودر هر فایل را ۳ بار امتحان می‌کند (با مکث ۱ و سپس ۲ ثانیه) و اتصالی را که ۴۵ ثانیه ساکت بماند رها می‌کند. حین این کار روی ردیف <code>Retry 1/3: …</code> را می‌بینید.</p></li>
+      <li><h3>دانلود قابل ازسرگیری</h3><p>فایل‌های نیمه‌کاره به‌صورت <code>.part</code> می‌مانند و با HTTP <code>Range</code> از آخرین بایت ادامه پیدا می‌کنند؛ قطع شدن اتصال ثانیه‌ها هزینه دارد، نه گیگابایت‌ها.</p></li>
+      <li><h3>زیرنویس و پیوست‌ها</h3><p>زیرنویس جلسه (<code>.vtt</code>) و فایل‌های پیوست مثل PDF یا آرشیو کنار ویدیو ذخیره می‌شوند و با نشانهٔ <code>+</code> زیر آن فهرست می‌شوند.</p></li>
+      <li><h3>رد کردن هوشمند</h3><p>فایل‌هایی که از قبل روی دیسک هستند فوراً رد می‌شوند. جلسه‌هایی که حساب شما به آن‌ها دسترسی ندارد هم با ذکر دلیل رد می‌شوند («Locked / no access»).</p></li>
+      <li><h3>ورود خودکار</h3><p>ایمیل و رمز عبور را یک بار وارد می‌کنید. کوکی نشست در <code>session.json</code> ذخیره می‌شود و تا زمان انقضا دوباره استفاده می‌شود. <a href="#session">نحوهٔ کار</a>.</p></li>
+      <li><h3>ورود مجدد اجباری</h3><p>یک چک‌باکس معادل <code>--force-login</code> است: کوکی ذخیره‌شده را نادیده می‌گیرد و دوباره وارد می‌شود.</p></li>
+      <li><h3>بازخوانی صفحه مشکلی ایجاد نمی‌کند</h3><p>کارها در سرور زندگی می‌کنند، نه در تب مرورگر. صفحه را رفرش یا بسته کنید؛ کارت‌ها با پیشرفت فعلی برمی‌گردند.</p></li>
+      <li><h3>پنل خروجی خام</h3><p>یک پنل جمع‌شونده خروجی بدون ویرایش ترمینال دانلودر را برای عیب‌یابی نشان می‌دهد.</p></li>
+      <li><h3>خصوصی به‌طور پیش‌فرض</h3><p>سرور فقط روی <code>127.0.0.1</code> گوش می‌دهد. تنها ترافیک شبکه به maktabkhooneh.org و CDN ویدیوهای آن است.</p></li>
+      <li><h3>بدون وابستگی</h3><p>فقط ماژول‌های هستهٔ Node.js و HTML، CSS و JavaScript ساده. بدون <code>npm install</code>، بدون مرحلهٔ build و حدود ۴۴۰ خط کد سرور.</p></li>
+      <li><h3>تست‌شده</h3><p><code>npm test</code> سرور واقعی را با یک دانلودر ساختگی اجرا می‌کند که قالب خروجی واقعی را چاپ می‌کند (هشدارها، جلسه‌های قفل، خطاها، تلاش دوباره و زیرنویس).</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>نحوهٔ کار</h2>
+      <p>رابط کاربری دانلودر را از نو نمی‌نویسد. فایل اصلی <code>download.mjs</code> را به‌عنوان یک فرایند فرزند اجرا می‌کند، خروجی آن را می‌خواند و آن خطوط را به رویدادهای زنده برای مرورگر تبدیل می‌کند.</p>
+    </div>
+
+    <div class="diagram">
+<svg viewBox="0 40 1000 210" role="img" aria-label="Browser sends a request to server.mjs, which runs download.mjs, which talks to maktabkhooneh.org and writes files; progress flows back to the browser as server-sent events.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b4eff"/></marker></defs>
+        <g stroke="#dde3ee" stroke-width="1.5">
+          <rect x="2" y="60" width="168" height="90" rx="14" fill="#f2f5fa"/>
+          <rect x="276" y="60" width="170" height="90" rx="14" fill="#e8edff" stroke="#2b4eff"/>
+          <rect x="552" y="60" width="170" height="90" rx="14" fill="#f2f5fa"/>
+          <rect x="828" y="60" width="170" height="90" rx="14" fill="#f2f5fa"/>
+        </g>
+        <g text-anchor="middle">
+          <text x="86" y="100" font-size="19" font-weight="700">Browser</text>
+          <text x="86" y="125" font-size="13" style="fill:#4a5675">index.html + app.js</text>
+          <text x="361" y="100" font-size="19" font-weight="700">server.mjs</text>
+          <text x="361" y="125" font-size="13" style="fill:#4a5675">HTTP · jobs · parser</text>
+          <text x="637" y="100" font-size="19" font-weight="700">download.mjs</text>
+          <text x="637" y="125" font-size="13" style="fill:#4a5675">child process</text>
+          <text x="913" y="100" font-size="19" font-weight="700">maktabkhooneh</text>
+          <text x="913" y="125" font-size="13" style="fill:#4a5675">site + video CDN</text>
+        </g>
+        <g stroke="#2b4eff" stroke-width="2" fill="none" marker-end="url(#ah)">
+          <path d="M170 90 H274"/><path d="M446 90 H550"/><path d="M722 90 H826"/>
+        </g>
+        <g stroke="#2b4eff" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)">
+          <path d="M274 125 H172"/><path d="M550 125 H448"/>
+        </g>
+        <g font-size="12.5" text-anchor="middle">
+          <text x="222" y="80" style="fill:#4a5675">POST /api/jobs</text>
+          <text x="498" y="80" style="fill:#4a5675">spawn</text>
+          <text x="774" y="80" style="fill:#4a5675">HTTPS</text>
+          <text x="222" y="144" style="fill:#4a5675">SSE events</text>
+          <text x="498" y="144" style="fill:#4a5675">stdout</text>
+        </g>
+        <g stroke="#dde3ee" stroke-width="1.5" fill="#fff">
+          <rect x="545" y="192" width="100" height="40" rx="10"/><rect x="655" y="192" width="115" height="40" rx="10"/>
+        </g>
+        <g font-size="13" font-weight="600" text-anchor="middle"><text x="595" y="217">download/</text><text x="712" y="217">session.json</text></g>
+        <g stroke="#2b4eff" stroke-width="2" fill="none" marker-end="url(#ah)"><path d="M595 152 V190"/><path d="M712 152 V190"/></g>
+      </svg>
+    </div>
+
+    <ol class="steps">
+      <li><p><strong>دکمهٔ شروع را می‌زنید.</strong> مرورگر <code>{courseUrl, email, password, forceLogin}</code> را به <code>POST /api/jobs</code> می‌فرستد.</p></li>
+      <li><p><strong>سرور دانلودر را اجرا می‌کند.</strong> یک کار در حافظه می‌سازد و دستور <code>node download.mjs "&lt;url&gt;" --user &lt;email&gt; --pass &lt;password&gt; [--force-login]</code> را اجرا می‌کند.</p></li>
+      <li><p><strong>دانلودر کار اصلی را انجام می‌دهد.</strong> وارد حساب می‌شود (یا از <code>session.json</code> استفاده می‌کند)، فهرست دوره را می‌خواند و هر جلسه را دانلود می‌کند و خطوطی مثل <code>📥 Downloading: 01 - Welcome.mp4</code> چاپ می‌کند.</p></li>
+      <li><p><strong>سرور خروجی را می‌خواند.</strong> آن را هم با <code>\n</code> و هم با <code>\r</code> به خط تقسیم می‌کند (نوار پیشرفت با <code>\r</code> دوباره کشیده می‌شود)، رنگ‌ها را حذف می‌کند و هر خط را با فهرستی از الگوهای شناخته‌شده تطبیق می‌دهد.</p></li>
+      <li><p><strong>تطبیق‌ها به رویداد تبدیل می‌شوند.</strong> هرکدام داده‌های فصل و جلسهٔ کار را به‌روز می‌کند و از طریق Server-Sent Events به مرورگر فرستاده می‌شود.</p></li>
+      <li><p><strong>صفحه آن را می‌کشد.</strong> <code>app.js</code> بلوک فصل‌ها و ردیف جلسه‌ها را می‌سازد، نوارها را حرکت می‌دهد و مسیر <em>ذخیره شد در</em> و دکمهٔ تلاش دوباره را نشان می‌دهد.</p></li>
+    </ol>
+    <p class="lead" style="margin-top:24px">چون دانلودر اصلی دست‌نخورده است، هرچه در خط فرمان از آن برمی‌آید همچنان کار می‌کند و اصلاحات نسخهٔ اصلی را می‌توان با جایگزین کردن یک فایل وارد کرد.</p>
+  </div>
+</section>
+
+<!-- ================= QUICK START ================= -->
+<section class="block alt" id="start">
+  <div class="wrap">
+    <div class="head">
+      <h2>شروع سریع</h2>
+      <p>چهار مرحله، حدود دو دقیقه.</p>
+    </div>
+
+    <div class="split">
+      <div class="side">
+        <h3>۱. نصب Node.js نسخهٔ ۱۸ یا بالاتر</h3>
+        <p>نسخهٔ LTS را از <a href="https://nodejs.org">nodejs.org</a> دانلود کنید، سپس در ترمینال بررسی کنید:</p>
+        <pre><code>node -v   <span class="c"># must show v18 or higher</span></code></pre>
+      </div>
+      <div>
+        <h3>۲. گرفتن کد</h3>
+        <div class="os" role="tablist" aria-label="روش دریافت">
+          <button role="tab" aria-selected="true" data-os="git">با Git</button>
+          <button role="tab" aria-selected="false" data-os="zip">بدون Git (ZIP)</button>
+        </div>
+        <div>
+          <div class="ospanel" data-os="git">
+<pre><code>git clone https://github.com/nissay87/maktabkhooneh-downloader-gui.git
+cd maktabkhooneh-downloader-gui</code></pre>
+          </div>
+          <div class="ospanel" data-os="zip" hidden>
+            <p style="margin-top:16px">در GitHub روی <b>Code ← Download ZIP</b> بزنید و فایل را از حالت فشرده خارج کنید. در ویندوز پوشه را باز کنید، در نوار آدرس <code>cmd</code> بنویسید و Enter بزنید. در macOS یا لینوکس ترمینال را در همان پوشه باز کنید.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:34px">۳. اجرای سرور</h3>
+<pre><code>node server.mjs</code></pre>
+        <p>باید این را ببینید:</p>
+<pre><code><span class="g">Maktabkhooneh downloader GUI running at http://localhost:4680</span></code></pre>
+        <p>تا زمانی که دانلود ادامه دارد این پنجره را باز نگه دارید. <code>npm start</code> همین کار را می‌کند. برای توقف <code>Ctrl+C</code> بزنید.</p>
+
+        <h3 style="margin-top:34px">۴. باز کردن صفحه</h3>
+        <p>به <a href="http://localhost:4680"><code>http://localhost:4680</code></a> بروید و این‌ها را پر کنید:</p>
+        <div class="tw"><table>
+          <tr><th>فیلد</th><th>مثال</th></tr>
+          <tr><td>آدرس دوره</td><td><code>https://maktabkhooneh.org/course/…-mk6185/</code></td></tr>
+          <tr><td>ایمیل</td><td><code>you@example.com</code></td></tr>
+          <tr><td>رمز عبور</td><td>رمز عبور حساب مکتب‌خونهٔ شما</td></tr>
+        </table></div>
+        <p><b>Start download</b> را بزنید. یک کارت برای دوره ظاهر می‌شود و با رسیدن فایل‌ها پر می‌شود.</p>
+        <div class="callout info"><p><b>پورت دیگر؟</b> <code>PORT=5000 node server.mjs</code> (در PowerShell ویندوز: <code>$env:PORT=5000; node server.mjs</code>).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= USING THE GUI ================= -->
+<section class="block" id="gui">
+  <div class="wrap">
+    <div class="head">
+      <h2>کار با صفحه</h2>
+      <p>هر دوره‌ای که شروع کنید یک کارت می‌شود: فصل‌ها در بالا، جلسه‌ها داخل آن و برای هر جلسه یک نوار.</p>
+    </div>
+    <div class="cols-2">
+      <div class="shot"><img src="../assets/app-screenshot.png" alt="تصویر رابط کاربری: یک جلسهٔ تمام‌شده با مسیر ذخیره، یک جلسهٔ ناموفق با دکمهٔ تلاش دوباره، دو جلسهٔ ردشده و یک جلسه در حال دانلود با ۳۷٫۵ درصد پیشرفت" width="980" height="1622"></div>
+      <div>
+        <h3>وضعیت جلسه‌ها</h3>
+        <ul class="legend">
+          <li><span class="pill run">در حال دانلود…</span><span>همین حالا داده می‌رسد. نوار و سرعت زنده حرکت می‌کنند.</span></li>
+          <li><span class="pill done">انجام شد</span><span>ذخیره شد. مسیر کامل زیر نوار نمایش داده می‌شود، همراه با زیرنویس یا پیوست (در صورت وجود).</span></li>
+          <li><span class="pill skip">رد شد</span><span>از قبل روی دیسک بوده، یا قفل است / ویدیو ندارد. دلیل نمایش داده می‌شود.</span></li>
+          <li><span class="pill fail">ناموفق</span><span>هر ۳ تلاش شکست خورد. خطا همراه با <b>تلاش دوباره برای این جلسه</b> نمایش داده می‌شود.</span></li>
+        </ul>
+        <h3 style="margin-top:30px">وضعیت کارت</h3>
+        <p style="color:var(--ink-2)"><code>starting…</code> ← <code>downloading…</code> ← <code>complete</code> وقتی فرایند عادی تمام شود، یا <code>stopped</code> وقتی با خطا تمام شود (مثلاً رمز اشتباه که در یک بنر قرمز نشان داده می‌شود).</p>
+        <h3 style="margin-top:30px">دکمه‌ها</h3>
+        <div class="tw"><table>
+          <tr><td><b>Retry</b> (سرِ کارت)</td><td>کل کار را دوباره اجرا می‌کند.</td></tr>
+          <tr><td><b>تلاش دوباره برای این جلسه</b></td><td>همان کار، اما کنار خطا قرار گرفته است.</td></tr>
+          <tr><td><b>Force a fresh login</b></td><td>چک‌باکس فرم. کوکی ذخیره‌شده را نادیده می‌گیرد و دوباره وارد می‌شود.</td></tr>
+          <tr><td><b>Raw console output</b></td><td>باز کنید تا خروجی بدون ویرایش دانلودر را ببینید.</td></tr>
+        </table></div>
+
+        <h3 style="margin-top:30px">«تلاش دوباره» واقعاً چه می‌کند؟</h3>
+        <p style="color:var(--ink-2)">دانلودر در هر اجرا یک دورهٔ کامل را مدیریت می‌کند و نمی‌تواند یک جلسه را تنها بگیرد؛ بنابراین تلاش دوباره کار را از نو اجرا می‌کند. این کار ارزان است: فایل‌های تمام‌شده رد می‌شوند، فایل‌های نیمه‌کاره با <code>Range</code> از <code>.part</code> ادامه می‌یابند و فقط فایل‌های ناموفق دوباره گرفته می‌شوند.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SESSION FILE ================= -->
+<section class="block alt" id="session">
+  <div class="wrap">
+    <div class="head">
+      <h2>فایل نشست</h2>
+      <p>ورود دوباره در هر اجرا کند است و ممکن است محدودیت نرخ درخواست را فعال کند. فایل <code>session.json</code> ورود شما را به خاطر می‌سپارد تا اجرای بعدی فوراً شروع شود.</p>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3>چه چیزی در آن است</h3>
+        <p style="color:var(--ink-2)">پس از ورود موفق، مکتب‌خونه دو کوکی به کلاینت شما می‌دهد: <code>csrftoken</code> و <code>sessionid</code>. دانلودر آن‌ها را برای هر حساب، کنار <code>server.mjs</code> ذخیره می‌کند.</p>
+<pre><code>{
+  <span class="k">"users"</span>: {
+    <span class="k">"you@example.com"</span>: {
+      <span class="k">"cookie"</span>: "csrftoken=AbC123…; sessionid=9f8e7d…",
+      <span class="k">"updated"</span>: "2026-12-06T06:12:44.101Z"
+    }
+  },
+  <span class="k">"lastUsed"</span>: "you@example.com"
+}</code></pre>
+        <div class="tw"><table>
+          <tr><th>کلید</th><th>معنا</th></tr>
+          <tr><td><code>users</code></td><td>یک ورودی برای هر حساب؛ کلید همان ایمیل با حروف کوچک است. چند حساب می‌توانند یک فایل را به اشتراک بگذارند.</td></tr>
+          <tr><td><code>cookie</code></td><td>مقدار آمادهٔ ارسال برای هدر <code>Cookie</code>.</td></tr>
+          <tr><td><code>updated</code></td><td>زمان ذخیره شدن.</td></tr>
+          <tr><td><code>lastUsed</code></td><td>حسابی که وقتی بدون <code>--user</code> اجرا می‌کنید استفاده می‌شود.</td></tr>
+        </table></div>
+        <div class="callout bad"><p><b>با <code>session.json</code> مثل رمز عبور رفتار کنید.</b> هرکس این فایل را داشته باشد تا انقضای نشست می‌تواند به‌جای شما عمل کند. این فایل در <code>.gitignore</code> است؛ هرگز آن را آپلود یا در یک issue paste نکنید.</p></div>
+      </div>
+
+      <div>
+        <h3>در هر بار شروع چه اتفاقی می‌افتد</h3>
+        <ol class="steps" style="margin-top:12px">
+          <li><p><strong>ورود اجباری انتخاب شده؟</strong> مستقیم به مرحلهٔ ورود (۴) بروید.</p></li>
+          <li><p><strong>ایمیل شما در <code>session.json</code> هست؟</strong> اگر نه، به مرحلهٔ ۴ بروید.</p></li>
+          <li><p><strong>کوکی ذخیره‌شده هنوز معتبر است؟</strong> دانلودر از سایت می‌پرسد (<code>GET /api/v1/general/core-data/?profile=1</code>). معتبر بود: از آن استفاده می‌کند، ورود لازم نیست و دانلود شروع می‌شود.</p></li>
+          <li><p><strong>ورود</strong> با ایمیل و رمز عبور، ذخیرهٔ کوکی جدید در <code>session.json</code>، یک بار دیگر بررسی و سپس دانلود.</p></li>
+        </ol>
+
+        <h3 style="margin-top:30px">خود فرایند ورود</h3>
+        <div class="tw"><table>
+          <tr><th>#</th><th>درخواست</th><th>هدف</th></tr>
+          <tr><td>1</td><td><code>GET /accounts/login/</code></td><td>دریافت یک <code>csrftoken</code> تازه.</td></tr>
+          <tr><td>2</td><td><code>POST /api/v1/auth/check-active-user</code></td><td>سایت باید <code>get-pass</code> جواب بدهد (یعنی «این حساب رمز عبور دارد»).</td></tr>
+          <tr><td>3</td><td><code>POST /api/v1/auth/login-authentication</code></td><td>ارسال ایمیل و رمز عبور؛ پاسخ، <code>sessionid</code> را تنظیم می‌کند.</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">دو دستور و اینکه رابط کدام را اجرا می‌کند</h3>
+<pre><code><span class="c"># checkbox OFF: reuse session.json if still valid, otherwise log in</span>
+node download.mjs "COURSE_URL" --user you@example.com --pass "password"
+
+<span class="c"># checkbox ON: ignore session.json, log in again, overwrite it</span>
+node download.mjs "COURSE_URL" --user you@example.com --pass "password" --force-login</code></pre>
+    <p><b>گزینهٔ «Force a fresh login» را وقتی انتخاب کنید</b> که اجرا فوراً با خطای 401/403 یا «Not logged in» شکست می‌خورد، یا رمز عبور خود را عوض کرده‌اید.</p>
+
+    <h3 style="margin-top:30px">راه‌های دیگر برای دادن نشست</h3>
+    <div class="tw"><table>
+      <tr><th>روش</th><th>چگونه</th></tr>
+      <tr><td>فایل دیگر</td><td><code>--session-file other.json</code> (خط فرمان)</td></tr>
+      <tr><td>چسباندن دستی کوکی</td><td>متغیر محیطی <code>MK_COOKIE="csrftoken=…; sessionid=…"</code></td></tr>
+      <tr><td>کوکی ذخیره‌شده در فایل</td><td>متغیر محیطی <code>MK_COOKIE_FILE=/path/to/cookie.txt</code></td></tr>
+    </table></div>
+    <div class="callout"><p>اگر <code>MK_COOKIE</code> یا <code>MK_COOKIE_FILE</code> تنظیم شده و معتبر باشد، بر <code>session.json</code> اولویت دارد. حساب‌هایی که با Google، کد پیامکی یا CAPTCHA وارد می‌شوند نمی‌توانند از ورود با ایمیل و رمز عبور استفاده کنند؛ به‌جای آن دو کوکی را از مرورگر خود در <code>MK_COOKIE</code> کپی کنید.</p></div>
+  </div>
+</section>
+
+<!-- ================= FILES ================= -->
+<section class="block" id="files">
+  <div class="wrap split">
+    <div class="side">
+      <h2>فایل‌ها کجا ذخیره می‌شوند</h2>
+      <p>همه‌چیز در پوشهٔ <code>download/</code> داخل پوشهٔ پروژه قرار می‌گیرد. مسیر کامل هر جلسهٔ تمام‌شده در صفحه نمایش داده می‌شود.</p>
+    </div>
+    <div>
+<pre class="tree"><code>maktabkhooneh-downloader-gui/
+└── download/
+    └── &lt;course name&gt;/
+        ├── 01 - &lt;chapter title&gt;/
+        │   ├── 01 - &lt;lecture&gt;.mp4          <span class="c"># the video</span>
+        │   ├── 01 - &lt;lecture&gt;.vtt          <span class="c"># subtitles, if any</span>
+        │   ├── 01 - &lt;lecture&gt; - slides.pdf <span class="c"># attachments, if any</span>
+        │   └── 02 - &lt;lecture&gt;.mp4.part     <span class="c"># unfinished; resumes next run</span>
+        └── 02 - &lt;chapter title&gt;/
+            └── …</code></pre>
+      <ul style="color:var(--ink-2)">
+        <li>شماره‌ها ترتیب اصلی دوره را حفظ می‌کنند.</li>
+        <li>نویسه‌هایی که ویندوز در نام فایل اجازه نمی‌دهد (<code>/ : * ? " &lt; &gt; |</code>) با فاصله جایگزین می‌شوند.</li>
+        <li>فایل‌های <code>.part</code> عمداً بعد از شکست نگه داشته می‌شوند تا تلاش بعدی از نو شروع نکند و ادامه دهد.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLI ================= -->
+<section class="block alt" id="cli">
+  <div class="wrap">
+    <div class="head">
+      <h2>خط فرمان، بدون صفحه</h2>
+      <p><code>download.mjs</code> به‌تنهایی هم کار می‌کند. رابط کاربری فقط یک پنجره به سوی آن است.</p>
+    </div>
+<pre><code>node download.mjs "&lt;course_url&gt;" [options]</code></pre>
+    <div class="tw"><table>
+      <tr><th>گزینه</th><th>کار</th></tr>
+      <tr><td><code>--user</code>, <code>--email</code> &lt;EMAIL&gt;</td><td>ایمیل حساب. ورود را فعال می‌کند و ورودی مربوط در <code>session.json</code> را انتخاب می‌کند.</td></tr>
+      <tr><td><code>--pass</code>, <code>--password</code> &lt;PASS&gt;</td><td>رمز عبور حساب. داخل گیومه بگذارید: <code>--pass "pa$$word!"</code>.</td></tr>
+      <tr><td><code>--force-login</code></td><td>نشست ذخیره‌شده را نادیده می‌گیرد و دوباره وارد می‌شود.</td></tr>
+      <tr><td><code>--session-file</code> &lt;FILE&gt;</td><td>از فایل نشست دیگری استفاده می‌کند (پیش‌فرض <code>session.json</code>).</td></tr>
+      <tr><td><code>--sample-bytes</code> &lt;N&gt;</td><td>فقط N بایت اول هر ویدیو را می‌گیرد (با نام <code>.sample.mp4</code>)، برای آزمایش.</td></tr>
+      <tr><td><code>--verbose</code>, <code>-v</code></td><td>جریان HTTP و خطوط اشکال‌زدایی را چاپ می‌کند.</td></tr>
+      <tr><td><code>--help</code>, <code>-h</code></td><td>راهنما را نشان می‌دهد.</td></tr>
+    </table></div>
+    <p>شکل‌های قابل‌قبول آدرس:</p>
+<pre><code>https://maktabkhooneh.org/course/&lt;slug&gt;/
+https://maktabkhooneh.org/lms/course/&lt;slug&gt;/unit/&lt;unit_id&gt;/</code></pre>
+    <p>شناسهٔ عددی دوره از پایانهٔ <code>-mk&lt;number&gt;</code> در slug خوانده می‌شود (مثلاً <code>…-mk6185</code>).</p>
+  </div>
+</section>
+
+<!-- ================= SOURCE ================= -->
+<section class="block" id="source">
+  <div class="wrap">
+    <div class="head">
+      <h2>گشتی در کد منبع</h2>
+      <p>آن‌قدر کوچک که در یک شب خوانده می‌شود. هر فایل و کارش این‌جاست.</p>
+    </div>
+
+<pre class="tree"><code>maktabkhooneh-downloader-gui/
+├── server.mjs            <span class="c"># GUI backend: HTTP server, job manager, log parser</span>
+├── download.mjs          <span class="c"># the downloader, run as a child process</span>
+├── public/
+│   ├── index.html        <span class="c"># page + &lt;template&gt;s for jobs, chapters, sessions</span>
+│   ├── app.js            <span class="c"># form, SSE, rendering, retry</span>
+│   └── style.css         <span class="c"># the look</span>
+├── test/
+│   ├── mock-download.mjs <span class="c"># fake downloader printing the real output format</span>
+│   └── smoke.mjs         <span class="c"># end-to-end test of parser and API</span>
+├── docs/                 <span class="c"># this website, English + Persian (GitHub Pages)</span>
+├── package.json          <span class="c"># scripts: start, test</span>
+├── .gitignore            <span class="c"># keeps session.json and download/ out of Git</span>
+├── LICENSE               <span class="c"># MIT (everything except download.mjs)</span>
+└── LICENSE-GPL-3.0       <span class="c"># GPL-3.0 (download.mjs)</span></code></pre>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:44px">server.mjs</h3>
+    <p style="color:var(--ink-2)">فقط ماژول‌های هستهٔ Node: <code>http</code>، <code>child_process</code>، <code>fs</code>، <code>path</code>، <code>crypto</code>، <code>url</code>.</p>
+    <div class="tw"><table>
+      <tr><th>بخش</th><th>هدف</th></tr>
+      <tr><td><code>jobs</code> (یک Map)</td><td>همهٔ کارها با کلید UUID تصادفی. فقط در حافظه.</td></tr>
+      <tr><td><code>newJob()</code></td><td>یک شیء کار می‌سازد. رمز عبور را در حافظه نگه می‌دارد تا «تلاش دوباره» دوباره نپرسد.</td></tr>
+      <tr><td><code>runJob()</code></td><td><code>node download.mjs URL --user … --pass … [--force-login]</code> را اجرا می‌کند، stdout و stderr را می‌خواند، با <code>\r</code> یا <code>\n</code> تقسیم می‌کند، <code>handleLine</code> را صدا می‌زند و هنگام خروج وضعیت را <code>done</code> (کد خروج ۰) یا <code>failed</code> می‌گذارد.</td></tr>
+      <tr><td><code>handleLine()</code></td><td>رنگ‌های ANSI را حذف می‌کند، خط خام را ذخیره می‌کند، با الگوهای شناخته‌شده تطبیق می‌دهد و کار را به‌روز می‌کند.</td></tr>
+      <tr><td><code>findOrCreateChapter()</code>, <code>addUnit()</code></td><td>درخت فصل ← جلسه را می‌سازند.</td></tr>
+      <tr><td><code>finishUnit()</code></td><td>جلسه را انجام‌شده / ردشده / ناموفق علامت می‌زند و مسیر ذخیره را حساب می‌کند؛ اگر پیش از نتیجه خط دانلود چاپ نشده باشد، به فصل فعلی برمی‌گردد.</td></tr>
+      <tr><td><code>addSkippedDirect()</code></td><td>برای جلسه‌هایی که پیش از شروع هر دانلودی رد می‌شوند (قفل، بدون ویدیو).</td></tr>
+      <tr><td><code>computeSavedPath()</code></td><td>مسیر را دقیقاً مثل دانلودر می‌سازد: <code>&lt;output&gt;/&lt;NN - chapter&gt;/&lt;file&gt;</code>.</td></tr>
+      <tr><td><code>broadcast()</code></td><td>یک Server-Sent Event به همهٔ مرورگرهای متصل می‌نویسد.</td></tr>
+      <tr><td><code>snapshot()</code></td><td>نسخهٔ JSON یک کار (هرگز رمز عبور را شامل نمی‌شود).</td></tr>
+      <tr><td>router</td><td>سه مسیر ایستای صریح (پیمایش مسیر ممکن نیست) به‌علاوهٔ API مبتنی بر JSON و SSE.</td></tr>
+    </table></div>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px" id="parser">تحلیل‌گر لاگ</h3>
+    <p style="color:var(--ink-2)">دانلودر برای انسان‌ها چاپ می‌کند، بنابراین سرور خطوطش را می‌شناسد. <code>⚠️ </code> پیشوند اختیاری است که دانلودر به هشدارها اضافه می‌کند.</p>
+    <div class="tw"><table>
+      <tr><th>خط چاپ‌شده توسط download.mjs</th><th>تبدیل می‌شود به</th></tr>
+      <tr><td><code>🔐 Auth check: Authenticated</code></td><td>رویداد <code>auth</code></td></tr>
+      <tr><td><code>📚 Course slug: &lt;name&gt;</code></td><td><code>courseTitle</code></td></tr>
+      <tr><td><code>📁 Output folder: &lt;path&gt;</code></td><td><code>outputFolder</code>، مبنای هر مسیر <em>ذخیره شد در</em></td></tr>
+      <tr><td><code>📖 Chapter 2/9: &lt;title&gt;</code></td><td>فصل جدید؛ جلسهٔ فعلی را ریست می‌کند</td></tr>
+      <tr><td><code>📥 Downloading: &lt;file&gt;</code></td><td>جلسهٔ جدید با وضعیت <code>downloading</code>؛ خطوط پیشرفت از این پس به آن تعلق دارند</td></tr>
+      <tr><td><code>⬇️ [████░░] 37.5%  45.2 MB / 120.5 MB  2.4 MB/s</code></td><td><code>percent</code>، <code>sizeStr</code>، <code>speedStr</code></td></tr>
+      <tr><td><code>⚠️ Retry 1/3 for &lt;file&gt; after error: &lt;msg&gt;</code></td><td><code>retryNote</code></td></tr>
+      <tr><td><code>✅ DOWNLOADED: &lt;file&gt;</code></td><td><code>done</code> + <code>savedPath</code></td></tr>
+      <tr><td><code>🟡 SKIP exists: &lt;file&gt;</code></td><td><code>skipped</code> (قبلاً دانلود شده)</td></tr>
+      <tr><td><code>❌ FAIL &lt;file&gt;: &lt;message&gt;</code></td><td><code>failed</code> + <code>error</code></td></tr>
+      <tr><td><code>⚠️ 🔒 Locked/No access: &lt;file&gt;</code></td><td><code>skipped</code> با پیام «Locked / no access»</td></tr>
+      <tr><td><code>⚠️ ⚠️ Could not fetch video for: &lt;file&gt; — &lt;msg&gt;</code></td><td><code>skipped</code>، دلیل = پیام</td></tr>
+      <tr><td><code>⚠️ No video source found for: &lt;file&gt;</code></td><td><code>skipped</code> با پیام «No video source found»</td></tr>
+      <tr><td><code>📝 Subtitle: …</code>, <code>📎 Attachment: …</code></td><td>ردیابی پیشرفت را متوقف می‌کند تا فایل‌های کوچک نوار ویدیو را بازنویسی نکنند</td></tr>
+      <tr><td><code>✅ SUBTITLE: &lt;file&gt;</code>, <code>✅ ATTACHMENT: &lt;file&gt;</code></td><td>به <code>extras</code> ویدیو اضافه می‌شود</td></tr>
+      <tr><td><code>⚠️ Inline login failed: …</code>، هر <code>❌ …</code> دیگر</td><td>بنر خطای قرمز</td></tr>
+      <tr><td><code>📊 Total…</code>, <code>✅ Downloaded: n</code>, <code>🟡 Skipped: n</code>, <code>❌ Failed: n</code></td><td><code>summary</code> کار</td></tr>
+    </table></div>
+    <p style="color:var(--ink-2)">خطوط ناشناخته هرگز گم نمی‌شوند: هر خط همچنان در پنل خروجی خام نمایش داده می‌شود.</p>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">مدل دادهٔ کار</h3>
+<pre><code>{
+  <span class="k">"id"</span>: "6f1c…",
+  <span class="k">"courseUrl"</span>: "https://maktabkhooneh.org/course/…-mk6185/",
+  <span class="k">"email"</span>: "you@example.com",         <span class="c">// the password is never sent back</span>
+  <span class="k">"status"</span>: "running",                 <span class="c">// starting | running | done | failed</span>
+  <span class="k">"courseTitle"</span>: "sql-server-performance-tuning-mk6185",
+  <span class="k">"outputFolder"</span>: "/…/download/sql-server-performance-tuning-mk6185",
+  <span class="k">"chapters"</span>: [{
+    <span class="k">"index"</span>: 1, <span class="k">"order"</span>: "01", <span class="k">"title"</span>: "Introduction",
+    <span class="k">"units"</span>: [{
+      <span class="k">"fileName"</span>: "01 - Welcome.mp4",
+      <span class="k">"status"</span>: "done",                 <span class="c">// downloading | done | skipped | failed</span>
+      <span class="k">"percent"</span>: 100,
+      <span class="k">"sizeStr"</span>: "48.2 MB / 48.2 MB",
+      <span class="k">"speedStr"</span>: "2.4 MB/s",
+      <span class="k">"retryNote"</span>: null,
+      <span class="k">"extras"</span>: [{ "kind": "subtitle", "name": "01 - Welcome.vtt" }],
+      <span class="k">"error"</span>: null,
+      <span class="k">"savedPath"</span>: "/…/01 - Introduction/01 - Welcome.mp4"
+    }]
+  }],
+  <span class="k">"errors"</span>: [],
+  <span class="k">"summary"</span>: { "total": 12, "downloaded": 10, "skipped": 1, "failed": 1 }
+}</code></pre>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">public/ (سمت مرورگر، بدون فریم‌ورک)</h3>
+    <div class="tw"><table>
+      <tr><th>فایل</th><th>نقش</th></tr>
+      <tr><td><code>index.html</code></td><td>فرم و چهار بلوک <code>&lt;template&gt;</code>. ردیف‌ها از قالب‌ها کپی می‌شوند و هرگز از رشته ساخته نمی‌شوند، بنابراین عنوان دوره‌ها نمی‌توانند HTML تزریق کنند.</td></tr>
+      <tr><td><code>app.js</code></td><td>ارسال فرم ← <code>POST /api/jobs</code> ← <code>createJobCard</code> ← <code>connectStream</code> (یک <code>EventSource</code>). یک شنونده برای هر نوع رویداد، DOM را از طریق <code>renderUnit</code> به‌روز می‌کند. <code>retryJob</code> نقطهٔ پایانی تلاش دوباره را صدا می‌زند. <code>restoreJobs</code> پس از بازخوانی صفحه به کارهای زنده وصل می‌شود.</td></tr>
+      <tr><td><code>style.css</code></td><td>متغیرهای CSS برای پالت و رنگ وضعیت‌ها، چیدمان واکنش‌گرا، حلقهٔ فوکوس و پشتیبانی از کاهش حرکت. فقط فونت‌های سیستم، پس آفلاین هم کار می‌کند.</td></tr>
+    </table></div>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">download.mjs (حدود ۱٬۲۰۰ خط)</h3>
+    <div class="tw"><table>
+      <tr><th>تابع</th><th>کار</th></tr>
+      <tr><td><code>parseCLI</code></td><td>گزینه‌های <a href="#cli">بالا</a> را می‌خواند.</td></tr>
+      <tr><td><code>prepareSession</code></td><td>جریان تصمیم‌گیری در <a href="#session">بخش نشست</a>.</td></tr>
+      <tr><td><code>loginWithCredentialsInline</code></td><td>ورود سه‌درخواستی با یک مخزن کوکی کوچک (<code>SimpleCookieStore</code>) روی <code>https.request</code>.</td></tr>
+      <tr><td><code>readSessionFile</code>, <code>writeSessionFileMulti</code></td><td><code>session.json</code> را می‌خوانند و می‌نویسند (قالب قدیمی تک‌کوکی را هم می‌فهمند).</td></tr>
+      <tr><td><code>fetchChapters</code></td><td><code>/api/v1/lms/courses/&lt;id&gt;/outline/</code> را امتحان می‌کند و در صورت نیاز به <code>/api/v1/courses/&lt;slug&gt;/chapters/</code> برمی‌گردد.</td></tr>
+      <tr><td><code>fetchUnitVideoUrl</code>, <code>pickBestVideoUrl</code></td><td>API جدید: کیفیت‌ها را فهرست می‌کند و MP4 با بالاترین وضوح را برمی‌دارد.</td></tr>
+      <tr><td><code>fetchUnitDetails</code></td><td>API جدید: زیرنویس (<code>caption_file</code>) و پیوست‌ها (<code>resources</code>).</td></tr>
+      <tr><td><code>extractVideoSources</code> و مشابه</td><td>API قدیمی: HTML جلسه را برای <code>&lt;source&gt;</code>، <code>&lt;track&gt;</code> و لینک پیوست‌ها بررسی می‌کند.</td></tr>
+      <tr><td><code>downloadToFile</code></td><td>موتور اصلی: ازسرگیری با <code>.part</code> + <code>Range</code>، ۳ تلاش با فاصلهٔ فزاینده، مهلت بی‌فعالیتی ۴۵ ثانیه، بررسی اندازه، تغییر نام پس از موفقیت و رسم نوار پیشرفت.</td></tr>
+      <tr><td><code>mediaHeaders</code></td><td>هدرهایی شبیه یک درخواست واقعی <code>&lt;video&gt;</code>، که از مسدود شدن 403 توسط CDN جلوگیری می‌کند.</td></tr>
+      <tr><td><code>main</code></td><td>نشست ← فهرست دوره ← برای هر فصل و هر جلسهٔ ویدیویی: ویدیو، زیرنویس، پیوست‌ها ← مجموع‌ها.</td></tr>
+    </table></div>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">HTTP API</h3>
+    <div class="tw"><table>
+      <tr><th>متد و مسیر</th><th>بدنه</th><th>پاسخ</th></tr>
+      <tr><td><code>POST /api/jobs</code></td><td><code>{ courseUrl, email, password, forceLogin? }</code></td><td><code>{ id }</code>، کار را شروع می‌کند</td></tr>
+      <tr><td><code>GET /api/jobs</code></td><td>ندارد</td><td>فهرست کارها</td></tr>
+      <tr><td><code>GET /api/jobs/:id</code></td><td>ندارد</td><td>نمای کامل</td></tr>
+      <tr><td><code>GET /api/jobs/:id/stream</code></td><td>ندارد</td><td>جریان Server-Sent Events</td></tr>
+      <tr><td><code>POST /api/jobs/:id/retry</code></td><td><code>{ forceLogin? }</code> اختیاری</td><td><code>{ ok: true }</code>، یا <code>409</code> هنگام اجرا</td></tr>
+    </table></div>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">رویدادهای جریان</h3>
+    <div class="tw"><table>
+      <tr><th>رویداد</th><th>محتوا</th><th>کاربرد</th></tr>
+      <tr><td><code>init</code></td><td>کل نما</td><td>اولین رسم یا اتصال مجدد</td></tr>
+      <tr><td><code>status</code></td><td><code>{ status, code? }</code></td><td>برچسب وضعیت کارت</td></tr>
+      <tr><td><code>meta</code></td><td><code>{ courseTitle?, outputFolder? }</code></td><td>عنوان کارت، مسیر خروجی</td></tr>
+      <tr><td><code>auth</code></td><td><code>{ text }</code></td><td>نتیجهٔ ورود</td></tr>
+      <tr><td><code>chapter</code></td><td><code>{ index, title, order }</code></td><td>ساخت بلوک فصل</td></tr>
+      <tr><td><code>unit</code></td><td><code>{ chapterIndex, unit }</code></td><td>ساخت یا به‌روزرسانی ردیف جلسه</td></tr>
+      <tr><td><code>progress</code></td><td><code>{ chapterIndex, fileName, percent, sizeStr, speedStr }</code></td><td>حرکت نوار</td></tr>
+      <tr><td><code>summary</code></td><td><code>{ total, downloaded, skipped, failed }</code></td><td>خط مجموع‌ها</td></tr>
+      <tr><td><code>error</code></td><td><code>{ message }</code></td><td>بنر قرمز</td></tr>
+      <tr><td><code>log</code></td><td><code>{ line }</code></td><td>پنل خروجی خام</td></tr>
+    </table></div>
+<pre><code>curl -s -X POST localhost:4680/api/jobs \
+  -H 'Content-Type: application/json' \
+  -d '{"courseUrl":"https://maktabkhooneh.org/course/…-mk6185/","email":"you@example.com","password":"…"}'
+<span class="c"># → {"id":"6f1c…"}</span>
+curl -N localhost:4680/api/jobs/6f1c…/stream</code></pre>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">پیکربندی</h3>
+    <div class="tw"><table>
+      <tr><th>متغیر</th><th>پیش‌فرض</th><th>معنا</th></tr>
+      <tr><td><code>PORT</code></td><td><code>4680</code></td><td>پورت رابط کاربری.</td></tr>
+      <tr><td><code>HOST</code></td><td><code>127.0.0.1</code></td><td>رابطی که روی آن گوش می‌دهد. دست نزنید.</td></tr>
+      <tr><td><code>MK_COOKIE</code></td><td>ندارد</td><td>رشتهٔ کوکی که بر <code>session.json</code> اولویت دارد.</td></tr>
+      <tr><td><code>MK_COOKIE_FILE</code></td><td>ندارد</td><td>فایلی که آن رشتهٔ کوکی را دارد.</td></tr>
+      <tr><td><code>MK_SAMPLE_BYTES</code></td><td><code>0</code></td><td>فقط N بایت اول هر ویدیو را می‌گیرد. کارهای رابط هم آن را به ارث می‌برند.</td></tr>
+      <tr><td><code>MK_DOWNLOAD_SCRIPT</code></td><td><code>./download.mjs</code></td><td>دانلودر را جایگزین می‌کند (تست‌ها از آن برای نسخهٔ ساختگی استفاده می‌کنند).</td></tr>
+    </table></div>
+
+    <h3 class="mini-h" style="font-size:22px;color:var(--ink);margin-top:40px">تست‌ها</h3>
+<pre><code>npm test    <span class="c"># or: node test/smoke.mjs</span></code></pre>
+    <p style="color:var(--ink-2)">سرور واقعی <code>server.mjs</code> را روی یک پورت آزاد با یک دانلودر ساختگی اجرا می‌کند، از طریق API یک کار می‌سازد و بررسی می‌کند که هر جلسه در وضعیت درست پایان یافته، دانلود زیرنویس نوار ویدیو را بازنویسی نکرده و مجموع‌ها درست است. به شبکه یا حساب نیازی نیست.</p>
+  </div>
+</section>
+
+<!-- ================= SECURITY ================= -->
+<section class="block alt" id="security">
+  <div class="wrap split">
+    <div class="side">
+      <h2>نکات امنیتی</h2>
+      <p>این صفحه رمز عبور شما را می‌گیرد، پس طوری ساخته شده که روی کامپیوتر شما بماند.</p>
+    </div>
+    <ul class="flist">
+      <li><h3>فقط loopback</h3><p>سرور روی <code>127.0.0.1</code> گوش می‌دهد. دستگاه‌های دیگر شبکهٔ شما نمی‌توانند آن را باز کنند. بدون احراز هویت و HTTPS اختصاصی، <code>HOST=0.0.0.0</code> را تنظیم نکنید.</p></li>
+      <li><h3>رمز عبور شما</h3><p>از مرورگر به سرور محلی با HTTP ساده می‌رود (روی loopback اشکالی ندارد)، تا زمانی که کار وجود دارد در حافظه می‌ماند تا «تلاش دوباره» کار کند و به‌صورت آرگومان خط فرمان به دانلودر داده می‌شود. روی کامپیوتر اشتراکی، کاربران دیگر ممکن است هنگام اجرای کار آن را در فهرست فرایندها ببینند. رابط هرگز آن را روی دیسک نمی‌نویسد.</p></li>
+      <li><h3>session.json</h3><p>یک کوکی ورود معتبر دارد. در git نادیده گرفته شده است؛ آن را خصوصی نگه دارید.</p></li>
+      <li><h3>بدون اشخاص ثالث</h3><p>تنها ترافیک به maktabkhooneh.org و CDN ویدیوهای آن است. با توقف سرور همهٔ کارها و رمزهای عبور فراموش می‌شوند.</p></li>
+      <li><h3>فقط دسترسی خودتان</h3><p>این ابزار کاری را خودکار می‌کند که حساب شما از قبل در مرورگر مجاز به انجام آن است. جلسه‌های قفل رد می‌شوند و هرگز دور زده نمی‌شوند. فقط محتوایی را دانلود کنید که حق دسترسی به آن را دارید.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>عیب‌یابی و پرسش‌های متداول</h2></div>
+    <div style="max-width:820px">
+      <details><summary>خطای «Not logged in» یا رمز عبور اشتباه</summary><div><p>ایمیل و رمز عبور را بررسی کنید، <b>Force a fresh login</b> را فعال کنید و دوباره شروع کنید. حساب‌هایی که با Google، کد پیامکی یا CAPTCHA وارد می‌شوند نمی‌توانند با ایمیل و رمز عبور وارد شوند؛ به‌جای آن از <code>MK_COOKIE</code> استفاده کنید (<code>csrftoken</code> و <code>sessionid</code> را از ابزار توسعه‌دهندهٔ مرورگر کپی کنید).</p></div></details>
+      <details><summary>جلسه‌ای HTTP 403 نشان می‌دهد</summary><div><p>لینک‌های ویدیو امضاشده‌اند و منقضی می‌شوند و CDN ممکن است درخواست‌هایی را که ربات می‌پندارد رد کند. <b>تلاش دوباره برای این جلسه</b> را بزنید: اجرای جدید لینک تازه می‌گیرد. اگر ادامه داشت، <i>Force login</i> را فعال کنید.</p></div></details>
+      <details><summary>جلسه‌ای «رد شد: Locked / no access» است</summary><div><p>حساب شما به آن جلسه دسترسی ندارد (خریداری نشده یا رایگان نیست). این باگ نیست و ابزار آن را دور نمی‌زند.</p></div></details>
+      <details><summary>نوار --% نشان می‌دهد و مجموعی ندارد</summary><div><p>سرور اندازهٔ فایل را اعلام نکرده، بنابراین درصد نامشخص است. حجم دریافت‌شده و سرعت همچنان به‌روز می‌شوند.</p></div></details>
+      <details><summary>تب مرورگر را بستم. متوقف شد؟</summary><div><p>نه، کار در سرور اجرا می‌شود. دوباره <code>http://localhost:4680</code> را باز کنید و کارت برمی‌گردد. اگر ترمینالی را که <code>node server.mjs</code> در آن اجرا می‌شد بسته‌اید، متوقف شده است: دوباره اجرا کنید و Start را بزنید. فایل‌های تمام‌شده رد می‌شوند و نیمه‌کاره‌ها ادامه می‌یابند.</p></div></details>
+      <details><summary>«پورت 4680 در حال استفاده است»</summary><div><p>برنامهٔ دیگری از آن استفاده می‌کند. پورت دیگری انتخاب کنید: <code>PORT=4690 node server.mjs</code>.</p></div></details>
+      <details><summary>فایل من کجاست؟</summary><div><p>زیر هر جلسهٔ تمام‌شده، خط <i>ذخیره شد در:</i> مسیر کامل را نشان می‌دهد. همه‌چیز در پوشهٔ <code>download/</code> پروژه است.</p></div></details>
+      <details><summary>مجوز چیست؟</summary><div><p>رابط کاربری (<code>server.mjs</code>، <code>public/</code>، <code>test/</code>، <code>docs/</code>، README) تحت <b>مجوز MIT</b> است. فایل <code>download.mjs</code> کد شخص ثالث با مجوز <b>GPL-3.0</b> است و نمی‌توان مجوز آن را تغییر داد؛ رابط آن را به‌صورت یک برنامهٔ جداگانه (فرایند فرزند) اجرا می‌کند.</p></div></details>
+      <details><summary>می‌توانم چند دوره را هم‌زمان دانلود کنم؟</summary><div><p>بله، کارهای بیشتری شروع کنید؛ هرکدام کارت خودش را دارد. آن‌ها <code>session.json</code> را به اشتراک می‌گذارند و هم‌زمان اجرا می‌شوند. برای دوره‌های بزرگ، اجرای یکی‌یکی هم برای سایت و هم برای پهنای باند شما مهربان‌تر است.</p></div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>رابط کاربری دانلودر مکتب‌خونه</h3>
+      <p>برای کسانی که دوست دارند پایان‌یافتن دانلودهایشان را ببینند.</p>
+    </div>
+    <ul>
+      <li><a href="https://github.com/nissay87/maktabkhooneh-downloader-gui">کد منبع در GitHub</a></li>
+      <li><a href="https://github.com/nissay87/maktabkhooneh-downloader-gui/issues">گزارش مشکل</a></li>
+      <li><a href="mailto:nissay87@gmail.com">nissay87@gmail.com</a></li>
+      <li><a href="../" hreflang="en" lang="en">English</a></li>
+    </ul>
+    <small>رابط کاربری تحت مجوز MIT منتشر شده است؛ <code>download.mjs</code> همچنان GPL-3.0 است. فقط محتوایی را دانلود کنید که حق دسترسی قانونی به آن را دارید.</small>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>
